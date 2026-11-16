@@ -95,8 +95,9 @@
 
 /*
  * Slogan banner: a tilted navy band across the edge between the hero and the next section. The slogans scroll
- * sideways; the round button pauses them (WCAG 2.2.2), and so does hovering. Without JavaScript, or when the
- * visitor prefers reduced motion, the band stays still and shows each slogan once, wrapping onto more lines.
+ * sideways and stop by themselves after 15 seconds on screen; the round button pauses and restarts them
+ * (WCAG 2.2.2), see slogan-banner.js. Without JavaScript, or when the visitor prefers reduced motion, the band
+ * stays still and shows each slogan once, wrapping onto more lines.
  */
 .slogan-banner {
 	--focus-ring: var(--wp--preset--color--gold);
@@ -159,7 +160,11 @@
 	color: var(--wp--preset--color--orange);
 }
 
-/* Pause / Play: white circle at the end of the band, lined up with the page edge. Shown by slogan-banner.js. */
+/*
+ * Pause / Play: a solid gold circle at the end of the band, lined up with the page edge. Gold on the navy band and
+ * the navy icon on gold are both 7.4:1 (UI parts need 3:1, WCAG 1.4.11). It is never shown half see-through, which
+ * would cut that contrast and look disabled. Shown by slogan-banner.js.
+ */
 .slogan-banner__toggle {
 	position: absolute;
 	inset-block-start: 50%;
@@ -169,12 +174,32 @@
 	width: 2.75rem;
 	height: 2.75rem;
 	padding: 0;
-	border: 2px solid var(--wp--preset--color--navy);
+	border: 0;
 	border-radius: 50%;
-	background: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--gold);
 	color: var(--wp--preset--color--navy);
 	cursor: pointer;
 	transform: translateY(-50%);
+	transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.slogan-banner__toggle:hover {
+	background: var(--wp--preset--color--white);
+}
+
+/*
+ * With a mouse, the button fades in while the band is hovered or the button has keyboard focus, so keyboard users
+ * always see what they are on. Touch screens can't hover, so there it always shows.
+ */
+@media (hover: hover) and (pointer: fine) {
+	.slogan-banner__toggle {
+		opacity: 0;
+	}
+
+	.slogan-banner:hover .slogan-banner__toggle,
+	.slogan-banner__toggle:focus-visible {
+		opacity: 1;
+	}
 }
 
 .slogan-banner__toggle[hidden],
@@ -208,12 +233,6 @@
 	}
 
 	.slogan-banner.is-paused .slogan-banner__track {
-		animation-play-state: paused;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-	.slogan-banner:hover .slogan-banner__track {
 		animation-play-state: paused;
 	}
 }
