@@ -80,34 +80,55 @@ get_header(); ?>
 				</div>
 
 				<div class="mission__tiles what__we__do__tiles">
-					<div class="tile tile--orange">
-						<h3 class="tile__title"><?php esc_html_e('Demonstrations', 'esaa'); ?></h3>
-						<?php
-						$esaa_demonstration = esaa_field_or('demonstration', __('A kind of protest event where we stand together to show support, opinions, or disagreements towards something or someone. Our demonstrations also include marches and rallies, where everyone gathers in one place and walks out together.', 'esaa'));
-						echo wp_kses_post(wpautop(esc_html($esaa_demonstration)));
-						?>
-					</div>
-					<div class="tile tile--blue">
-						<h3 class="tile__title"><?php esc_html_e('Advocacy', 'esaa'); ?></h3>
-						<?php
-						$esaa_advocacy = esaa_field_or('advocacy', __("Any action that pleads, supports, defends, or speaks for other people or on behalf of a cause is advocacy. This can include media campaigns, public speaking, commissioning and publishing research.", 'esaa'));
-						echo wp_kses_post(wpautop(esc_html($esaa_advocacy)));
-						?>
-					</div>
-					<div class="tile tile--gold2">
-						<h3 class="tile__title"><?php esc_html_e('Community Events', 'esaa'); ?></h3>
-						<?php
-						$esaa_community = esaa_field_or('community_events', __("These are events where the general public is invited to attend with no entrance fee or participation fee required. They bring together groups of people around a shared interest, cause, or location and play an important role in sharing knowledge and building belonging.", 'esaa'));
-						echo wp_kses_post(wpautop(esc_html($esaa_community)));
-						?>
-					</div>
-					<div class="tile tile--blue-light">
-						<h3 class="tile__title"><?php esc_html_e('Student Art Showcases', 'esaa'); ?></h3>
-						<?php
-						$esaa_student_art = esaa_field_or('student_art_showcases', __("Events that provide a space for students to display their artworks to the public, celebrating their achievements, and gaining recognition for their artistic abilities. These events can help young people prepare for the future, where innovation and artistic thinking are highly valued.", 'esaa'));
-						echo wp_kses_post(wpautop(esc_html($esaa_student_art)));
-						?>
-					</div>
+					<?php
+					$esaa_what_we_do_tiles = array(
+						array(
+							'slug'     => 'demonstrations',
+							'modifier' => 'tile--orange',
+							'title'    => __('Demonstrations', 'esaa'),
+							'field'    => 'demonstration',
+							'fallback' => __('A kind of protest event where we stand together to show support, opinions, or disagreements towards something or someone. Our demonstrations also include marches and rallies, where everyone gathers in one place and walks out together.', 'esaa'),
+						),
+						array(
+							'slug'     => 'advocacy',
+							'modifier' => 'tile--blue',
+							'title'    => __('Advocacy', 'esaa'),
+							'field'    => 'advocacy',
+							'fallback' => __('Any action that pleads, supports, defends, or speaks for other people or on behalf of a cause is advocacy. This can include media campaigns, public speaking, commissioning and publishing research.', 'esaa'),
+						),
+						array(
+							'slug'     => 'community-events',
+							'modifier' => 'tile--gold2',
+							'title'    => __('Community Events', 'esaa'),
+							'field'    => 'community_events',
+							'fallback' => __('These are events where the general public is invited to attend with no entrance fee or participation fee required. They bring together groups of people around a shared interest, cause, or location and play an important role in sharing knowledge and building belonging.', 'esaa'),
+						),
+						array(
+							'slug'     => 'student-art-showcases',
+							'modifier' => 'tile--blue-light',
+							'title'    => __('Student Art Showcases', 'esaa'),
+							'field'    => 'student_art_showcases',
+							'fallback' => __('Events that provide a space for students to display their artworks to the public, celebrating their achievements, and gaining recognition for their artistic abilities. These events can help young people prepare for the future, where innovation and artistic thinking are highly valued.', 'esaa'),
+						),
+					);
+
+					foreach ($esaa_what_we_do_tiles as $esaa_tile) :
+						$esaa_panel_id = 'what-we-do-' . $esaa_tile['slug'];
+					?>
+						<div class="tile <?php echo esc_attr($esaa_tile['modifier']); ?>">
+							<h3 class="tile__title">
+								<button type="button" class="tile__toggle" aria-expanded="false" aria-controls="<?php echo esc_attr($esaa_panel_id); ?>">
+									<span><?php echo esc_html($esaa_tile['title']); ?></span>
+									<?php esaa_icon('chevron-down'); ?>
+								</button>
+							</h3>
+							<div class="tile__panel" id="<?php echo esc_attr($esaa_panel_id); ?>">
+								<div class="tile__panel-inner">
+									<?php echo wp_kses_post(wpautop(esc_html(esaa_field_or($esaa_tile['field'], $esaa_tile['fallback'])))); ?>
+								</div>
+							</div>
+						</div>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</div>
