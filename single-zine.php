@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * Single zine page template: image, date, time, location, description, then other upcoming events.
+ *
+ * @package esaa
+ */
+
+get_header(); ?>
+
+<main id="main">
+    <div class="container">
+        <?php while (have_posts()) : ?>
+            <?php the_post(); ?>
+            <?php
+            get_template_part(
+                'template-parts/breadcrumbs',
+                null,
+                array('trail' => array(__('Zines', 'esaa') => get_post_type_archive_link('zine')))
+            );
+            ?>
+
+            <article <?php post_class("single__post"); ?>>
+                <?php if (has_post_thumbnail()) : ?>
+                    <?php the_post_thumbnail("large"); ?>
+                <?php endif; ?>
+
+                <div class="single__content">
+                    <h1><?php the_title(); ?></h1>
+                    <p class="lead"><?php esc_html_e('By', 'esaa'); ?> <?php echo esc_html(esaa_field('byline')); ?></p>
+
+                    <?php the_content(); ?>
+
+                    <a href="#" class="download__zine">Download Zine</a>
+                </div>
+            </article>
+
+            <hr>
+
+            <div class="back__btn">
+                <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M5 12L11 6M5 12L11 18" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <a href="<?php echo esc_url(get_post_type_archive_link('zine')); ?>"><?php esc_html_e('Back to Zines', 'esaa'); ?></a>
+            </div>
+        <?php endwhile; ?>
+    </div>
+</main>
+
+<?php get_footer(); ?>
