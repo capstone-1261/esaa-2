@@ -1,7 +1,8 @@
 <?php
 /**
- * Contact Us page: title and intro, then the "Send us a message!" form (columns 1 to 6 on desktop).
- * The intro is the page's own content in the editor. The form is handled in inc/contact-form.php.
+ * Contact Us page: title and intro, then the "Send us a message!" form (columns 1 to 6 on desktop) and the team
+ * contacts (columns 7 to 12). The intro is the page's own content in the editor; team contacts are the Execs posts.
+ * The form is handled in inc/contact-form.php.
  * Styles: assets/css/pages/page-contact-us.css.
  *
  * @package esaa
@@ -19,6 +20,19 @@ foreach ( parse_blocks( (string) get_post_field( 'post_content', get_queried_obj
 		$esaa_intro[] = $esaa_block;
 	}
 }
+
+// Team contacts: every exec, in the order set in the Execs admin (Page Attributes > Order).
+$esaa_execs = new WP_Query(
+	array(
+		'post_type'      => 'exec',
+		'posts_per_page' => -1,
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'title'      => 'ASC',
+		),
+		'no_found_rows'  => true,
+	)
+);
 
 // Field name => label, input type, autocomplete, maximum length.
 $esaa_fields = array(
@@ -119,6 +133,19 @@ get_header(); ?>
 					<button class="button contact-form__submit" type="submit"><?php esc_html_e( 'Send message', 'esaa' ); ?></button>
 				</form>
 			</section>
+
+			<?php if ( $esaa_execs->have_posts() ) : ?>
+				<section class="team-contacts" aria-labelledby="team-contacts-title">
+					<h2 id="team-contacts-title" class="section-heading__title team-contacts__title"><?php esc_html_e( 'Team Contacts', 'esaa' ); ?></h2>
+					<ul class="team-contacts__list">
+						<?php while ( $esaa_execs->have_posts() ) : ?>
+							<?php $esaa_execs->the_post(); ?>
+							<li><?php get_template_part( 'template-parts/card', 'contact' ); ?></li>
+						<?php endwhile; ?>
+					</ul>
+					<?php wp_reset_postdata(); ?>
+				</section>
+			<?php endif; ?>
 		</div>
 	</div>
 </main>

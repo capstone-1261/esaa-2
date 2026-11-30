@@ -161,6 +161,82 @@ textarea.field__input {
 	color: var(--wp--preset--color--ink);
 }
 
+/*
+ * Team contacts: navy cards with a round black-and-white photo, the name in gold (7.4:1) and the email link in cream
+ * (12:1), tilted like the other paper cards. One column on phones, two from 30em.
+ */
+.team-contacts__title {
+	margin-block-end: var(--wp--preset--spacing--24);
+}
+
+.team-contacts__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.contact-card {
+	--focus-ring: var(--wp--preset--color--gold);
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--12);
+	height: 100%;
+	padding: var(--wp--preset--spacing--8);
+	border: 2px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--navy);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--ink);
+	transform: rotate(-1deg);
+}
+
+.team-contacts__list > li:nth-child(even) .contact-card {
+	transform: rotate(1deg);
+}
+
+.contact-card__photo {
+	flex-shrink: 0;
+	width: 6.25rem;
+	height: 6.25rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.contact-card__photo--empty {
+	background: var(--wp--preset--color--grey-500);
+}
+
+.contact-card__text {
+	display: grid;
+	gap: var(--wp--preset--spacing--4);
+	min-width: 0;
+}
+
+.contact-card__name {
+	margin: 0;
+	color: var(--wp--preset--color--gold);
+	font-family: var(--wp--preset--font-family--anton);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.2;
+}
+
+/* Long addresses wrap instead of pushing out of the card. */
+.contact-card__email {
+	color: var(--wp--preset--color--cream);
+	overflow-wrap: anywhere;
+	text-underline-offset: 0.2em;
+}
+
+.contact-card__email:hover {
+	color: var(--wp--preset--color--gold);
+}
+
+@media (min-width: 30em) {
+	.team-contacts__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 @media (min-width: 60em) {
 	.contact-page__grid {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -171,5 +247,11 @@ textarea.field__input {
 		grid-column: 1 / span 6;
 		padding: var(--wp--preset--spacing--24);
 		box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
+	}
+
+	/* Columns 7 to 12; the heading starts a little lower than the form, as in the 1440 frame. */
+	.team-contacts {
+		grid-column: 7 / span 6;
+		padding-block-start: var(--wp--preset--spacing--40);
 	}
 }
