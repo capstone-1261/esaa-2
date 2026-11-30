@@ -118,6 +118,10 @@
   }
 }
 
+.mission__body .main__tile p:first-child {
+  font-weight: 700;
+}
+
 .mission__media {
   margin: 0;
 }
@@ -225,6 +229,7 @@
 
 .what__we__do__tiles .tile {
   transform: rotate(var(--tilt, 0deg));
+  padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
 }
 
 /* Hover, keyboard focus, or an open tile; they return to normal 0 degrees */
@@ -348,5 +353,16 @@
 @media (min-width: 48em) {
   .about__image {
     aspect-ratio: 9 / 4;
+  }
+}
+
+/* Meet Execs */
+.meet__execs {
+  background-color: var(--wp--preset--color--gold);
+  padding: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--40);
+
+  h2 {
+    font-family: var(--wp--preset--font-family--handwritten);
+    color: var(--wp--preset--color--navy);
   }
 }

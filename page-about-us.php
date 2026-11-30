@@ -11,7 +11,6 @@
 
 $about_hero_image   = esaa_field('about_image');
 $esaa_mission_image = esaa_field('mission_image');
-var_dump($esaa_mission_image);
 
 get_header(); ?>
 
@@ -100,7 +99,7 @@ get_header(); ?>
 		<div class="container about__hero__inner">
 			<h2 id="about-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What we do', 'esaa'))); ?></h2>
 
-			<div class="mission__body">
+			<div class="mission__body mission__body--wide-intro">
 				<div class="tile main__tile">
 					<?php
 					$esaa_what_we_do = esaa_field_or('what_we_do', __('The Edmonton Students Advocacy Association is a youth-led organization dedicated to amplifying student voices and creating meaningful change across Edmonton.
@@ -167,7 +166,7 @@ get_header(); ?>
 		</div>
 	</section>
 
-	<section class="about-hero has-dots">
+	<section class="meet__execs has-dots">
 		<div class="container">
 			<?php
 			$esaa_execs = new WP_Query(
