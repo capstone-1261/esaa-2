@@ -1,0 +1,385 @@
+/*
+ * Contact Us page (page-contact-us.php), loaded only on that page. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames
+ * "Contact" (1440 and 320). Gold page; on desktop the message form takes columns 1 to 6 of the 12-column grid.
+ */
+
+.contact-page {
+	padding-block: var(--wp--custom--section-space) calc(var(--wp--custom--section-space) * 1.5);
+	background-color: var(--wp--preset--color--gold);
+}
+
+.contact-page__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	letter-spacing: -0.012em;
+}
+
+.contact-page__intro {
+	max-width: var(--wp--custom--measure);
+	margin-block-start: var(--wp--preset--spacing--16);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+.contact-page__intro > * {
+	margin-block: 0;
+}
+
+.contact-page__intro > * + * {
+	margin-block-start: var(--wp--preset--spacing--12);
+}
+
+.contact-page__grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--56);
+	align-items: start;
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+/*
+ * Message form: a blue paper card with a navy border and hard navy shadow, tilted 1deg. It straightens while someone
+ * is typing in it (the same turn as the nav strip and the FAQ boxes), and once they press or focus anything in it,
+ * including the Message box's resize handle, a small script adds .is-in-use so it stays straight from then on.
+ */
+.contact-form {
+	position: relative;
+	padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
+	border: 1px solid var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--blue-light);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--navy);
+	transform: rotate(1deg);
+	transition: transform 0.3s linear;
+}
+
+.contact-form:focus-within,
+.contact-form.is-in-use {
+	transform: none;
+}
+
+.contact-form__title {
+	margin: 0 0 var(--wp--preset--spacing--24);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-4);
+}
+
+.contact-form__form {
+	display: grid;
+	gap: var(--wp--preset--spacing--24);
+}
+
+/* Fields: navy labels (4.6:1 on this blue), cream inputs with an ink border (6:1, UI parts need 3:1). */
+.field {
+	display: grid;
+	gap: var(--wp--preset--spacing--8);
+}
+
+.field__label {
+	color: var(--wp--preset--color--navy);
+}
+
+.field__optional {
+	font-size: var(--wp--preset--font-size--step-minus-1);
+}
+
+.field__input {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--12);
+	border: 1px solid var(--wp--preset--color--ink);
+	border-radius: 0;
+	background: var(--wp--preset--color--cream);
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+}
+
+textarea.field__input {
+	min-height: 7.5rem;
+	resize: vertical;
+}
+
+.field__input[aria-invalid="true"] {
+	border-width: 3px;
+}
+
+/* Error text is ink and bold: red on this blue would be 1.8:1. The summary above the form carries the red. */
+.field__error {
+	margin: 0;
+	color: var(--wp--preset--color--ink);
+	font-weight: 700;
+}
+
+.contact-form__submit {
+	width: 100%;
+}
+
+/* Spam trap: kept off screen (not display: none, which some bots skip). */
+.contact-form__trap {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+/* Thank-you message and error summary: cream boxes above the fields, focused after sending. */
+.form-status,
+.form-errors {
+	margin-block-end: var(--wp--preset--spacing--24);
+	padding: var(--wp--preset--spacing--16);
+	border-inline-start: 6px solid var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--cream);
+	color: var(--wp--preset--color--ink);
+}
+
+.form-errors {
+	border-inline-start-color: var(--wp--preset--color--red);
+}
+
+.form-status:focus,
+.form-errors:focus {
+	outline: 3px solid var(--wp--preset--color--navy);
+	outline-offset: 3px;
+}
+
+.form-status p,
+.form-errors__title {
+	margin: 0;
+}
+
+.form-errors__title {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--step-0);
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.form-errors__list {
+	margin: var(--wp--preset--spacing--8) 0 0;
+	padding-inline-start: var(--wp--preset--spacing--24);
+}
+
+.form-errors__list a {
+	color: var(--wp--preset--color--ink);
+}
+
+/*
+ * Team contacts: navy cards with a round black-and-white photo, the name in gold (7.4:1) and the email link in cream
+ * (12:1), tilted like the other paper cards. One column on phones, two from 30em.
+ */
+.team-contacts__title {
+	margin-block-end: var(--wp--preset--spacing--24);
+}
+
+.team-contacts__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.contact-card {
+	--focus-ring: var(--wp--preset--color--gold);
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--12);
+	height: 100%;
+	padding: var(--wp--preset--spacing--8);
+	border: 2px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--navy);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--ink);
+	transform: rotate(-1deg);
+}
+
+.team-contacts__list > li:nth-child(even) .contact-card {
+	transform: rotate(1deg);
+}
+
+.contact-card__photo {
+	flex-shrink: 0;
+	width: 6.25rem;
+	height: 6.25rem;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.contact-card__photo--empty {
+	background: var(--wp--preset--color--grey-500);
+}
+
+.contact-card__text {
+	display: grid;
+	gap: var(--wp--preset--spacing--4);
+	min-width: 0;
+}
+
+.contact-card__name {
+	margin: 0;
+	color: var(--wp--preset--color--gold);
+	font-family: var(--wp--preset--font-family--anton);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.2;
+}
+
+/* Long addresses wrap instead of pushing out of the card. */
+.contact-card__email {
+	color: var(--wp--preset--color--cream);
+	overflow-wrap: anywhere;
+	text-underline-offset: 0.2em;
+}
+
+.contact-card__email:hover {
+	color: var(--wp--preset--color--gold);
+}
+
+@media (min-width: 30em) {
+	.team-contacts__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 60em) {
+	.contact-page__grid {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--wp--custom--grid--gutter);
+	}
+
+	/* Half the tilt on desktop: the taller card swings further at its corners and crowded the gap to column 7. */
+	.contact-form {
+		grid-column: 1 / span 6;
+		padding: var(--wp--preset--spacing--24);
+		box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
+		transform: rotate(0.5deg);
+	}
+
+	/*
+	 * Columns 7 to 12; the heading starts a little lower than the form, as in the 1440 frame. The extra space on the
+	 * left clears the form's 8px shadow, so the gap between the two reads like the Figma (about 26px).
+	 */
+	.team-contacts {
+		grid-column: 7 / span 6;
+		padding-block-start: var(--wp--preset--spacing--40);
+		padding-inline-start: var(--wp--preset--spacing--16);
+	}
+
+	/* Until 75em the half-width column is too narrow for two cards side by side, so they stack. */
+	.team-contacts__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (min-width: 75em) {
+	.team-contacts__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/*
+ * FAQ: each question is a Details block from the page content, drawn as a tilted cream box with a navy border and
+ * hard navy shadow. Opening one first turns the box straight, then slides the answer open; closing folds the answer
+ * away first, then tilts the box back. Browsers without ::details-content open the answer straight away. With
+ * reduced motion, base.css makes all of it instant.
+ */
+.faq {
+	margin-block-start: calc(var(--wp--custom--section-space) * 1.5);
+}
+
+.faq__title {
+	margin-block-end: var(--wp--preset--spacing--24);
+}
+
+.faq__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--16);
+	interpolate-size: allow-keywords;
+}
+
+.faq .wp-block-details {
+	--faq-tilt: -0.5deg;
+	margin: 0;
+	border: 2px solid var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--cream);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--navy);
+	transform: rotate(var(--faq-tilt));
+	transition: transform 0.2s linear 0.3s;
+}
+
+.faq .wp-block-details:nth-child(even) {
+	--faq-tilt: 0.5deg;
+}
+
+.faq .wp-block-details[open] {
+	transform: none;
+	transition-delay: 0s;
+}
+
+.faq .wp-block-details > * {
+	margin-block: 0;
+}
+
+/* The question: at least 52px tall, with a chevron that flips when the answer is open. */
+.faq summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--16);
+	padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	font-weight: 700;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.faq summary::after {
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	background: currentColor;
+	content: "";
+	-webkit-mask: url("../../icons/chevron-down.svg") center / contain no-repeat;
+	mask: url("../../icons/chevron-down.svg") center / contain no-repeat;
+	transition: transform 0.2s ease;
+}
+
+.faq .wp-block-details[open] > summary::after {
+	transform: rotate(180deg);
+}
+
+.faq .wp-block-details::details-content {
+	block-size: 0;
+	overflow: hidden;
+	transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.faq .wp-block-details[open]::details-content {
+	block-size: auto;
+	transition-delay: 0.2s;
+}
+
+/* The answer. */
+.faq .wp-block-details > :not(summary) {
+	padding: 0 var(--wp--preset--spacing--16);
+	color: var(--wp--preset--color--text);
+}
+
+.faq .wp-block-details > :not(summary):last-child {
+	padding-block-end: var(--wp--preset--spacing--16);
+}
+
+/* Desktop: half the tilt. The boxes run the full 1200px, so even 0.5deg lifts one end by about 10px. */
+@media (min-width: 60em) {
+	.faq .wp-block-details {
+		--faq-tilt: -0.25deg;
+	}
+
+	.faq .wp-block-details:nth-child(even) {
+		--faq-tilt: 0.25deg;
+	}
+}
