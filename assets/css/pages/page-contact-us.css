@@ -255,3 +255,101 @@ textarea.field__input {
 		padding-block-start: var(--wp--preset--spacing--40);
 	}
 }
+
+/*
+ * FAQ: each question is a Details block from the page content, drawn as a tilted cream box with a navy border and
+ * hard navy shadow. Opening one first turns the box straight, then slides the answer open; closing folds the answer
+ * away first, then tilts the box back. Browsers without ::details-content open the answer straight away. With
+ * reduced motion, base.css makes all of it instant.
+ */
+.faq {
+	margin-block-start: calc(var(--wp--custom--section-space) * 1.5);
+}
+
+.faq__title {
+	margin-block-end: var(--wp--preset--spacing--24);
+}
+
+.faq__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--16);
+	interpolate-size: allow-keywords;
+}
+
+.faq .wp-block-details {
+	--faq-tilt: -0.5deg;
+	margin: 0;
+	border: 2px solid var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--cream);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--navy);
+	transform: rotate(var(--faq-tilt));
+	transition: transform 0.2s linear 0.3s;
+}
+
+.faq .wp-block-details:nth-child(even) {
+	--faq-tilt: 0.5deg;
+}
+
+.faq .wp-block-details[open] {
+	transform: none;
+	transition-delay: 0s;
+}
+
+.faq .wp-block-details > * {
+	margin-block: 0;
+}
+
+/* The question: at least 52px tall, with a chevron that flips when the answer is open. */
+.faq summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--16);
+	padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	font-weight: 700;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.faq summary::after {
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	background: currentColor;
+	content: "";
+	-webkit-mask: url("../../icons/chevron-down.svg") center / contain no-repeat;
+	mask: url("../../icons/chevron-down.svg") center / contain no-repeat;
+	transition: transform 0.2s ease;
+}
+
+.faq .wp-block-details[open] > summary::after {
+	transform: rotate(180deg);
+}
+
+.faq .wp-block-details::details-content {
+	block-size: 0;
+	overflow: hidden;
+	transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.faq .wp-block-details[open]::details-content {
+	block-size: auto;
+	transition-delay: 0.2s;
+}
+
+/* The answer. */
+.faq .wp-block-details > :not(summary) {
+	padding: 0 var(--wp--preset--spacing--16);
+	color: var(--wp--preset--color--text);
+}
+
+.faq .wp-block-details > :not(summary):last-child {
+	padding-block-end: var(--wp--preset--spacing--16);
+}

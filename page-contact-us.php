@@ -1,8 +1,8 @@
 <?php
 /**
  * Contact Us page: title and intro, then the "Send us a message!" form (columns 1 to 6 on desktop) and the team
- * contacts (columns 7 to 12). The intro is the page's own content in the editor; team contacts are the Execs posts.
- * The form is handled in inc/contact-form.php.
+ * contacts (columns 7 to 12), then the FAQ. The intro and the FAQ come from the page's content in the editor (FAQ
+ * questions are Details blocks); team contacts are the Execs posts. The form is handled in inc/contact-form.php.
  * Styles: assets/css/pages/page-contact-us.css.
  *
  * @package esaa
@@ -13,10 +13,14 @@ $esaa_values = $esaa_form['values'];
 $esaa_errors = $esaa_form['errors'];
 $esaa_sent   = isset( $_GET['sent'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the thank-you message.
 
-// The page's content in the editor is the intro. Details blocks in it are FAQ questions, which are left out here.
+// The page's content in the editor holds the intro and the FAQ: each Details block (question as its summary, answer
+// inside) becomes an FAQ item at the bottom of the page, and everything else is the intro under the title.
 $esaa_intro = array();
+$esaa_faq   = array();
 foreach ( parse_blocks( (string) get_post_field( 'post_content', get_queried_object_id() ) ) as $esaa_block ) {
-	if ( 'core/details' !== $esaa_block['blockName'] && ( $esaa_block['blockName'] || trim( $esaa_block['innerHTML'] ) ) ) {
+	if ( 'core/details' === $esaa_block['blockName'] ) {
+		$esaa_faq[] = $esaa_block;
+	} elseif ( $esaa_block['blockName'] || trim( $esaa_block['innerHTML'] ) ) {
 		$esaa_intro[] = $esaa_block;
 	}
 }
@@ -147,6 +151,15 @@ get_header(); ?>
 				</section>
 			<?php endif; ?>
 		</div>
+
+		<?php if ( $esaa_faq ) : ?>
+			<section class="faq" aria-labelledby="faq-title">
+				<h2 id="faq-title" class="section-heading__title faq__title"><?php esc_html_e( 'Frequently Asked Questions', 'esaa' ); ?></h2>
+				<div class="faq__list">
+					<?php echo apply_filters( 'the_content', serialize_blocks( $esaa_faq ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- page content, filtered like the_content(). ?>
+				</div>
+			</section>
+		<?php endif; ?>
 	</div>
 </main>
 
