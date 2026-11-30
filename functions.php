@@ -119,3 +119,4 @@ require get_template_directory() . '/inc/acf.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/queries.php';
+require get_template_directory() . '/inc/contact-form.php';
