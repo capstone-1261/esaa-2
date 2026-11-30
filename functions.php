@@ -72,6 +72,21 @@ function esaa_enqueue_assets() {
 			)
 		);
 	}
+
+	global $template;
+
+		if ( $template && basename( $template, '.php' ) === 'page-about-us' ) {
+			wp_enqueue_script(
+				'esaa-what-we-do',
+				$uri . '/assets/js/what-we-do.js',
+				array(),
+				(string) filemtime( $dir . '/assets/js/what-we-do.js' ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 }
 add_action( 'wp_enqueue_scripts', 'esaa_enqueue_assets' );
 
