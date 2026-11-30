@@ -1,0 +1,144 @@
+
+
+.lead {
+	font-size: var(--wp--preset--font-size--step-1);
+}
+
+/* Remove bullets display*/
+ul, ol {
+	list-style: none;
+	list-style-type: none;
+	padding: 0;
+}
+
+/* Single zine download button */
+.download__zine {
+	display: block;
+	text-decoration: none;
+	background-color: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--gold);
+	padding: 0.5rem 1rem;
+	text-transform: uppercase;
+	font-family: var(--wp--preset--font-family--anton);
+	text-align: center;
+	box-shadow: 4px 4px 0px 0px #000000;
+	margin: 2rem 0 3rem 0;
+	max-width: fit-content;
+	font-size: var(--wp--preset--font-size--step-1);
+}
+
+/* Flex img and content*/
+@media screen and (min-width: 30rem) {
+	.single__post {
+		display: flex;
+		justify-content: left;
+        align-items: start;
+		gap: 3rem;
+		margin-bottom: 3rem;
+
+		>img {
+			max-width: 50%;
+		}
+
+		.single__content {
+			max-width: 50%;
+
+			>h1 {
+				margin-top: 0;
+			}
+		}
+	}
+}
+
+/* Button to go back to previous page */
+.back__btn {
+	display: flex;
+	gap: 0.25rem;
+	padding: 1.5rem 0 3.5rem 0;
+	justify-content: center;
+}
+
+/* Container to constraint iframe */
+.interview__video {
+	width: 100%;
+	height: 22rem;
+
+	iframe {
+		width: 100%;
+		height: 100%;
+	}
+}
+
+/* Contact CTA */
+.contact__cta {
+	text-align: center;
+	padding: 5rem 0;
+	margin-top: 6rem;
+	color: var(--wp--preset--color--navy);
+	background-color: var(--wp--preset--color--blue-light);
+
+	h3 {
+		margin: 0;
+		color: var(--wp--preset--color--navy);
+	}
+
+	> a {
+		display: block;
+		padding: 0.5rem 1rem;
+		margin: 1.5rem auto 0.75rem auto;
+		max-width: fit-content;
+		text-decoration: none;
+		text-transform: uppercase;
+		font-family: var(--wp--preset--font-family--anton);
+		font-size: var(--wp--preset--font-size--step-1);
+		background-color: var(--wp--preset--color--gold);
+		box-shadow: 4px 4px 0px 0px var(--wp--preset--color--navy);
+	}
+}
+
+.articles__card-grid {
+
+	li:nth-child(odd) {
+		transform: rotate(-0.5deg);
+	}
+	>li:nth-child(even) {
+		transform: rotate(1deg);
+	}
+}
+
+/* Outer page cards */
+.articles__card {
+	max-width: fit-content;
+	margin: 1rem 0;
+	padding: 1.25rem 1rem;
+	background-color: var(--wp--preset--color--white);
+	border: 2px solid var(--wp--preset--color--navy);
+	box-shadow: 4px 4px 0px 0px var(--wp--preset--color--navy);
+
+	a {
+		text-decoration: none;
+	}
+
+	h2 {
+		margin: 2rem 0 0 0;
+	}
+
+	img {
+		border: 1px solid var(--wp--preset--color--navy);
+	}
+
+}
+
+/* Flex cards on 1024px screen */
+@media screen and (min-width: 64rem) {
+	.articles__card-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+
+		li {
+			flex: 1 1 calc(25% - 1rem);
+			max-width: calc(25% - 1rem);
+	}
+	}
+}
