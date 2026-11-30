@@ -83,3 +83,65 @@
 	background-image: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent) 1.5px, transparent 2px);
 	background-size: 18px 18px;
 }
+
+/* Section heading: a handwritten title with an optional "View all" link at the end of the row. */
+.section-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--8) var(--wp--preset--spacing--24);
+	margin-block-end: var(--wp--preset--spacing--32);
+}
+
+.section-heading__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	font-family: var(--wp--preset--font-family--handwritten);
+	font-size: var(--wp--preset--font-size--step-4);
+	line-height: 1;
+}
+
+/* Bold and underlined, with a 44px tall hit area. */
+.section-heading__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--wp--preset--color--navy);
+	font-weight: 700;
+}
+
+/*
+ * Join us band: light blue strip above the footer with a heading, the Contact ESAA button and an About Us link.
+ * Navy on this blue is 4.6:1, so the link passes AA; the "or" is ink.
+ */
+.cta {
+	padding-block: var(--wp--custom--section-space);
+	background: var(--wp--preset--color--blue-light);
+	text-align: center;
+}
+
+.cta__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--24);
+}
+
+.cta__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-3);
+}
+
+.cta__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--12);
+}
+
+.cta__more {
+	margin: 0;
+	color: var(--wp--preset--color--ink);
+}

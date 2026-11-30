@@ -139,6 +139,54 @@ get_header(); ?>
 			</div>
 		</div>
 	</section>
+
+	<?php
+	// Upcoming Events and Latest Articles show placeholder cards for now. Once the event and article cards are built
+	// with the Events and Articles pages, each list becomes a loop of the next four events / newest four articles.
+	?>
+	<section class="events has-dots" aria-labelledby="events-title">
+		<div class="container">
+			<div class="section-heading">
+				<h2 id="events-title" class="section-heading__title"><?php esc_html_e( 'Upcoming Events', 'esaa' ); ?></h2>
+				<a class="section-heading__link" href="<?php echo esc_url( get_post_type_archive_link( 'event' ) ); ?>">
+					<?php esc_html_e( 'View all', 'esaa' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'events', 'esaa' ); ?></span>
+				</a>
+			</div>
+
+			<ul class="proxy-grid" aria-hidden="true">
+				<?php for ( $esaa_i = 0; $esaa_i < 4; $esaa_i++ ) : ?>
+					<li class="proxy-card proxy-card--event">
+						<span class="proxy-card__image"></span>
+						<span class="proxy-card__line"></span>
+						<span class="proxy-card__line proxy-card__line--short"></span>
+					</li>
+				<?php endfor; ?>
+			</ul>
+		</div>
+	</section>
+
+	<section class="articles has-dots" aria-labelledby="articles-title">
+		<div class="container">
+			<div class="section-heading">
+				<h2 id="articles-title" class="section-heading__title"><?php esc_html_e( 'Latest Articles', 'esaa' ); ?></h2>
+				<a class="section-heading__link" href="<?php echo esc_url( esaa_page_url( 'articles' ) ); ?>">
+					<?php esc_html_e( 'See more', 'esaa' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'articles', 'esaa' ); ?></span>
+				</a>
+			</div>
+
+			<ul class="proxy-grid" aria-hidden="true">
+				<?php for ( $esaa_i = 0; $esaa_i < 4; $esaa_i++ ) : ?>
+					<li class="proxy-card proxy-card--article">
+						<span class="proxy-card__image"></span>
+						<span class="proxy-card__line"></span>
+						<span class="proxy-card__line proxy-card__line--short"></span>
+					</li>
+				<?php endfor; ?>
+			</ul>
+		</div>
+	</section>
+
+	<?php get_template_part( 'template-parts/cta' ); ?>
 </main>
 
 <?php get_footer(); ?>
