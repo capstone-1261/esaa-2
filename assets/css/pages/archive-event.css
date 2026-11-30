@@ -1,0 +1,48 @@
+/*
+ * Events page (archive-event.php), loaded only on that page. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames
+ * "Events Page" (1440) and "Events" (320). Gold page with a navy title, then the event cards: one column on phones,
+ * two from 40em, four from 75em (.card-grid in components.css).
+ */
+
+.events-page {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--custom--section-space);
+	background-color: var(--wp--preset--color--gold);
+}
+
+.events-page__header {
+	margin-block-end: var(--wp--preset--spacing--56);
+}
+
+.events-page__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	letter-spacing: -0.012em;
+}
+
+/* Optional line under the title, set in Appearance > Customize. */
+.events-page .archive-intro {
+	max-width: var(--wp--custom--measure);
+	margin: var(--wp--preset--spacing--16) 0 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+/* More room between rows than on Home, since each card's tape sits above its top edge. */
+.events-page__grid {
+	row-gap: var(--wp--preset--spacing--56);
+}
+
+.events-page__empty {
+	max-width: var(--wp--custom--measure);
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+@media (min-width: 60em) {
+	.events-page {
+		padding-block-start: var(--wp--preset--spacing--56);
+	}
+}
