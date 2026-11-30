@@ -53,7 +53,7 @@ get_header(); ?>
 						false,
 						array(
 							'class'         => 'hero__image',
-							'sizes'         => '(min-width: 90em) 690px, (min-width: 60em) 48vw, 100vw',
+							'sizes'         => '(min-width: 90em) 690px, (min-width: 48em) 48vw, 100vw',
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
 						)

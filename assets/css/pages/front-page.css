@@ -3,7 +3,7 @@
  * and "Home - Mobile High-fi" (320). Shared pieces (buttons, dotted background) are in components.css.
  */
 
-/* Hero: heading, intro, two buttons and a photo in a tilted white frame. Stacked on phones, side by side from 60em. */
+/* Hero: heading, intro, two buttons and a photo in a tilted white frame. Stacked on phones, side by side from 48em. */
 .hero {
 	padding-block: var(--wp--custom--section-space) calc(var(--wp--custom--section-space) + var(--wp--preset--spacing--16));
 	background-color: var(--wp--preset--color--cream);
@@ -70,7 +70,8 @@
 	}
 }
 
-@media (min-width: 60em) {
+/* From tablet width the text and photo sit side by side, so the photo no longer fills the screen. */
+@media (min-width: 48em) {
 	.hero__inner {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: var(--wp--custom--grid--gutter);
@@ -80,7 +81,9 @@
 		padding: var(--wp--preset--spacing--12);
 		transform: rotate(-1deg);
 	}
+}
 
+@media (min-width: 60em) {
 	.hero__image {
 		aspect-ratio: 8 / 5;
 	}
@@ -300,6 +303,13 @@
 
 .change__tiles .tile {
 	justify-self: stretch;
+}
+
+/* Tablets: the photo is still full width above the tiles, so a wider crop keeps it from filling the screen. */
+@media (min-width: 48em) {
+	.change__image {
+		aspect-ratio: 2 / 1;
+	}
 }
 
 @media (min-width: 60em) {
