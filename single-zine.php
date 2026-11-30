@@ -30,8 +30,13 @@ get_header(); ?>
                     <p class="lead"><?php esc_html_e('By', 'esaa'); ?> <?php echo esc_html(esaa_field('byline')); ?></p>
 
                     <?php the_content(); ?>
-
-                    <a href="#" class="download__zine">Download Zine</a>
+                    <?php $esaa_pdf = esaa_field('pdf_file'); ?>
+                    <?php if ($esaa_pdf) : ?>
+                        <a class="download__zine" href="<?php echo esc_url(wp_get_attachment_url($esaa_pdf)); ?>" download>
+                            <?php esc_html_e('Download Zine', 'esaa'); ?>
+                            <span class="download__zine-size">(PDF, <?php echo esc_html(size_format(filesize(get_attached_file($esaa_pdf)))); ?>)</span>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </article>
 

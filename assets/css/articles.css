@@ -73,7 +73,7 @@ ul, ol {
 .contact__cta {
 	text-align: center;
 	padding: 5rem 0;
-	margin-top: 6rem;
+	margin-top: 4rem;
 	color: var(--wp--preset--color--navy);
 	background-color: var(--wp--preset--color--blue-light);
 
@@ -96,6 +96,7 @@ ul, ol {
 	}
 }
 
+/* Rotate cards */
 .articles__card-grid {
 
 	li:nth-child(odd) {
