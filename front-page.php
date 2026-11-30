@@ -10,6 +10,21 @@
 $esaa_slogans      = esaa_setting_lines( 'banner_slogans' );
 $esaa_hero_image   = esaa_field( 'hero_image' );
 $esaa_change_image = esaa_field( 'change_image' );
+$esaa_events       = new WP_Query(
+	esaa_upcoming_events_args(
+		array(
+			'posts_per_page' => 4,
+			'no_found_rows'  => true,
+		)
+	)
+);
+$esaa_articles     = new WP_Query(
+	array(
+		'post_type'      => array( 'zine', 'interview', 'past_event' ),
+		'posts_per_page' => 4,
+		'no_found_rows'  => true,
+	)
+);
 
 get_header(); ?>
 
@@ -140,10 +155,6 @@ get_header(); ?>
 		</div>
 	</section>
 
-	<?php
-	// Upcoming Events and Latest Articles show placeholder cards for now. Once the event and article cards are built
-	// with the Events and Articles pages, each list becomes a loop of the next four events / newest four articles.
-	?>
 	<section class="events has-dots" aria-labelledby="events-title">
 		<div class="container">
 			<div class="section-heading">
@@ -153,38 +164,43 @@ get_header(); ?>
 				</a>
 			</div>
 
-			<ul class="proxy-grid" aria-hidden="true">
-				<?php for ( $esaa_i = 0; $esaa_i < 4; $esaa_i++ ) : ?>
-					<li class="proxy-card proxy-card--event">
-						<span class="proxy-card__image"></span>
-						<span class="proxy-card__line"></span>
-						<span class="proxy-card__line proxy-card__line--short"></span>
-					</li>
-				<?php endfor; ?>
-			</ul>
+			<?php if ( $esaa_events->have_posts() ) : ?>
+				<ul class="card-grid">
+					<?php while ( $esaa_events->have_posts() ) : ?>
+						<?php $esaa_events->the_post(); ?>
+						<li><?php get_template_part( 'template-parts/card', 'event' ); ?></li>
+					<?php endwhile; ?>
+				</ul>
+				<?php wp_reset_postdata(); ?>
+			<?php else : ?>
+				<p class="events__empty">
+					<?php esc_html_e( 'No upcoming events right now. Check back soon, or read about what we have done in', 'esaa' ); ?>
+					<a href="<?php echo esc_url( get_post_type_archive_link( 'past_event' ) ); ?>"><?php esc_html_e( 'Past Events', 'esaa' ); ?></a>.
+				</p>
+			<?php endif; ?>
 		</div>
 	</section>
 
-	<section class="articles has-dots" aria-labelledby="articles-title">
-		<div class="container">
-			<div class="section-heading">
-				<h2 id="articles-title" class="section-heading__title"><?php esc_html_e( 'Latest Articles', 'esaa' ); ?></h2>
-				<a class="section-heading__link" href="<?php echo esc_url( esaa_page_url( 'articles' ) ); ?>">
-					<?php esc_html_e( 'See more', 'esaa' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'articles', 'esaa' ); ?></span>
-				</a>
+	<?php if ( $esaa_articles->have_posts() ) : ?>
+		<section class="articles has-dots" aria-labelledby="articles-title">
+			<div class="container">
+				<div class="section-heading">
+					<h2 id="articles-title" class="section-heading__title"><?php esc_html_e( 'Latest Articles', 'esaa' ); ?></h2>
+					<a class="section-heading__link" href="<?php echo esc_url( esaa_page_url( 'articles' ) ); ?>">
+						<?php esc_html_e( 'See more', 'esaa' ); ?><span class="screen-reader-text"> <?php esc_html_e( 'articles', 'esaa' ); ?></span>
+					</a>
+				</div>
+
+				<ul class="card-grid">
+					<?php while ( $esaa_articles->have_posts() ) : ?>
+						<?php $esaa_articles->the_post(); ?>
+						<li><?php get_template_part( 'template-parts/card', 'article' ); ?></li>
+					<?php endwhile; ?>
+				</ul>
+				<?php wp_reset_postdata(); ?>
 			</div>
-
-			<ul class="proxy-grid" aria-hidden="true">
-				<?php for ( $esaa_i = 0; $esaa_i < 4; $esaa_i++ ) : ?>
-					<li class="proxy-card proxy-card--article">
-						<span class="proxy-card__image"></span>
-						<span class="proxy-card__line"></span>
-						<span class="proxy-card__line proxy-card__line--short"></span>
-					</li>
-				<?php endfor; ?>
-			</ul>
-		</div>
-	</section>
+		</section>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/cta' ); ?>
 </main>

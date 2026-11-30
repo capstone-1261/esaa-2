@@ -145,3 +145,184 @@
 	margin: 0;
 	color: var(--wp--preset--color--ink);
 }
+
+/* Card grid: one column on phones, two from 40em, four from 75em. */
+.card-grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--40) var(--wp--custom--grid--gutter);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 40em) {
+	.card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 75em) {
+	.card-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/*
+ * Paper card (events, articles): white card, black border and a hard navy shadow, tilted a little like paper
+ * pinned to a board. The title link stretches over the whole card, so the card is one big target with one link.
+ */
+.card {
+	--card-tilt: 0deg;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--24);
+	height: 100%;
+	padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
+	border: 2px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--white);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--navy);
+	transform: rotate(var(--card-tilt));
+	transition: transform 0.3s linear;
+}
+
+.card-grid > li:nth-child(odd) .card {
+	--card-tilt: -1.5deg;
+}
+
+.card-grid > li:nth-child(even) .card {
+	--card-tilt: 1deg;
+}
+
+/* Hover or keyboard focus straightens the card, the same turn as the current page's nav strip. */
+.card-grid > li .card:has(.card__link:hover, .card__link:focus-visible) {
+	--card-tilt: 0deg;
+}
+
+.card__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.card__image--empty {
+	background: var(--wp--preset--color--grey-200);
+}
+
+.card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--4);
+}
+
+.card__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-2);
+	line-height: 1.2;
+}
+
+.card__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.card__link::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.card__link:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+/* The focus ring goes around the whole card, since the link covers it. */
+.card__link:focus-visible {
+	outline: none;
+}
+
+.card:has(.card__link:focus-visible) {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 4px;
+}
+
+.card__meta {
+	margin: 0;
+	color: var(--wp--preset--color--text);
+	line-height: 1.5;
+}
+
+/* Event cards: bigger title and a strip of tape across the top edge (Victor's tape art, decoration only). */
+.card--event .card__title {
+	font-size: var(--wp--preset--font-size--step-3);
+}
+
+.card--event::before {
+	position: absolute;
+	inset-block-start: -0.75rem;
+	inset-inline-start: 50%;
+	width: 5.625rem;
+	height: 1.5rem;
+	background: url("../images/card-tape.svg") center / 100% 100% no-repeat;
+	content: "";
+	transform: translateX(-50%);
+}
+
+/*
+ * Article cards: a type label on the image, a play button on interviews, a thin border around zine covers, and
+ * titles cut to two lines. The label takes its torn shape from Victor's label art (used as a mask) but is filled
+ * with red: white text on it is 4.96:1, where the art's orange would be 3.9:1, below the 4.5:1 that 16px text needs.
+ */
+.card__media {
+	position: relative;
+}
+
+.card__badge {
+	position: absolute;
+	inset-block-start: var(--wp--preset--spacing--12);
+	inset-inline-start: var(--wp--preset--spacing--12);
+	padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12);
+	background: var(--wp--preset--color--red);
+	color: var(--wp--preset--color--white);
+	font-weight: 700;
+	line-height: 1.25;
+	-webkit-mask: url("../images/card-label.svg") center / 100% 100% no-repeat;
+	mask: url("../images/card-label.svg") center / 100% 100% no-repeat;
+}
+
+.card__play {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid var(--wp--preset--color--ink);
+	border-radius: 50%;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--ink);
+	transform: translate(-50%, -50%);
+}
+
+.card--zine .card__image {
+	border: 1px solid var(--wp--preset--color--ink);
+}
+
+.card--article .card__title {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+@media (min-width: 60em) {
+	.card {
+		box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
+	}
+}
