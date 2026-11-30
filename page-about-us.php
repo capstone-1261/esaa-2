@@ -1,6 +1,8 @@
 <?php
 
 /**
+ * Template Name: About Us
+ *
  * About Us page (/about-us/): the page's own content, then the Meet Our Execs section.
  * Execs are added in wp-admin under Execs; the Order box sets the order they appear in.
  *
@@ -9,12 +11,43 @@
 
 $about_hero_image   = esaa_field('about_image');
 $esaa_mission_image = esaa_field('mission_image');
+var_dump($esaa_mission_image);
 
 get_header(); ?>
 
 <main id="main">
+	<section class="about-intro has-dots">
+		<div class="container">
+			<?php while (have_posts()) : ?>
+				<?php the_post(); ?>
+				<article <?php post_class('about__intro'); ?>>
+					<h1><?php the_title(); ?></h1>
+
+					<?php if ($about_hero_image) : ?>
+						<figure class="about__media">
+							<?php
+							echo wp_get_attachment_image(
+								$about_hero_image,
+								'large',
+								false,
+								array(
+									'class'         => 'about__image',
+									'sizes'         => '(min-width: 90em) 1200px, 100vw',
+									'loading'       => 'eager',
+									'fetchpriority' => 'high',
+								)
+							);
+							?>
+						</figure>
+					<?php endif; ?>
+
+					<?php the_content(); ?>
+				</article>
+			<?php endwhile; ?>
+		</div>
+	</section>
 	<section class="mission has-dots" aria-labelledby="mission-title">
-		<div class="container about__hero__inner">
+		<div class="container about__mission__inner">
 			<h2 id="about-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What We Stand For', 'esaa'))); ?></h2>
 
 			<div class="mission__body">
@@ -136,14 +169,6 @@ get_header(); ?>
 
 	<section class="about-hero has-dots">
 		<div class="container">
-			<?php while (have_posts()) : ?>
-				<?php the_post(); ?>
-				<article <?php post_class(); ?>>
-					<h1><?php the_title(); ?></h1>
-					<?php the_content(); ?>
-				</article>
-			<?php endwhile; ?>
-
 			<?php
 			$esaa_execs = new WP_Query(
 				array(

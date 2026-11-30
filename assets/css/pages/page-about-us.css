@@ -10,7 +10,7 @@
   background-color: var(--wp--preset--color--cream);
 }
 
-.about__hero__inner {
+.about__mission__inner {
   display: grid;
   gap: var(--wp--preset--spacing--32);
   align-items: center;
@@ -125,8 +125,8 @@
 .mission__image {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  /* height: auto; */
+  /* aspect-ratio: 16 / 10; */
   object-fit: cover;
   border: 1px solid var(--wp--preset--color--ink);
 }
@@ -145,148 +145,208 @@
 
 .mission__tiles .tile--gold {
   transform: rotate(-1.5deg);
+  margin-bottom: 2rem;
 }
 
-  @media (min-width: 60em) {
-    .mission__title {
-      margin-block-end: var(--wp--preset--spacing--40);
-    }
-
-    .mission__body {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      column-gap: var(--wp--custom--grid--gutter);
-    }
-
-    /* The photo matches the height of the tiles column next to it. */
-    .mission__media,
-    .mission__image {
-      height: 100%;
-    }
-
-    .mission__image {
-      aspect-ratio: auto;
-    }
-
-    .mission__tiles {
-      gap: var(--wp--preset--spacing--16);
-      align-content: center;
-      justify-items: start;
-    }
+@media (min-width: 60em) {
+  .mission__title {
+    margin-block-end: var(--wp--preset--spacing--40);
   }
 
+  .mission__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--wp--custom--grid--gutter);
+  }
+
+  /* The photo matches the height of the tiles column next to it. */
+  .mission__media {
+    position: relative;
+    min-height: 16rem;
+  }
+
+  .mission__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    /* object-fit: cover; */
+  }
+
+  .mission__image {
+    aspect-ratio: auto;
+  }
+
+  .mission__tiles {
+    gap: var(--wp--preset--spacing--16);
+    align-content: center;
+    justify-items: start;
+  }
+}
 
 /* What we do: tiles */
 
 .what__we__do__tiles {
-	color: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--white);
 }
 
 .what__we__do__tiles .tile__title {
-	margin: 0;
-	color: var(--wp--preset--color--white);
-	text-transform: uppercase;
+  margin: 0;
+  color: var(--wp--preset--color--white);
+  text-transform: uppercase;
 }
 
-.what__we__do__tiles .tile--orange     { background-color: var(--wp--preset--color--orange); }
-.what__we__do__tiles .tile--blue       { background-color: var(--wp--preset--color--blue); }
-.what__we__do__tiles .tile--gold2      { background-color: var(--wp--preset--color--gold); }
-.what__we__do__tiles .tile--blue-light { background-color: var(--wp--preset--color--blue-light); }
+.what__we__do__tiles .tile--orange {
+  background-color: var(--wp--preset--color--orange);
+}
+.what__we__do__tiles .tile--blue {
+  background-color: var(--wp--preset--color--blue);
+}
+.what__we__do__tiles .tile--gold2 {
+  background-color: var(--wp--preset--color--gold);
+}
+.what__we__do__tiles .tile--blue-light {
+  background-color: var(--wp--preset--color--blue-light);
+}
 
 /* Each tile has its own resting angle. */
-.what__we__do__tiles .tile:nth-child(1) { --tilt: -1deg; }
-.what__we__do__tiles .tile:nth-child(2) { --tilt: 0.5deg; }
-.what__we__do__tiles .tile:nth-child(3) { --tilt: -0.5deg; }
-.what__we__do__tiles .tile:nth-child(4) { --tilt: 1deg; }
+.what__we__do__tiles .tile:nth-child(1) {
+  --tilt: -1deg;
+}
+.what__we__do__tiles .tile:nth-child(2) {
+  --tilt: 0.5deg;
+}
+.what__we__do__tiles .tile:nth-child(3) {
+  --tilt: -0.5deg;
+}
+.what__we__do__tiles .tile:nth-child(4) {
+  --tilt: 1deg;
+}
 
 .what__we__do__tiles .tile {
-	transform: rotate(var(--tilt, 0deg));
+  transform: rotate(var(--tilt, 0deg));
 }
 
 /* Hover, keyboard focus, or an open tile; they return to normal 0 degrees */
 .what__we__do__tiles .tile:hover,
 .what__we__do__tiles .tile:has(:focus-visible),
 .what__we__do__tiles .tile.is-open {
-	transform: rotate(0deg);
+  transform: rotate(0deg);
 }
 
 /* The title row is the button. */
 .what__we__do__tiles .tile__toggle {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--wp--preset--spacing--16);
-	width: 100%;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: inherit;
-	font: inherit;
-	letter-spacing: inherit;
-	text-align: start;
-	text-transform: inherit;
-	cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--16);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: inherit;
+  cursor: default;
 }
 
 .what__we__do__tiles .tile__toggle:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .what__we__do__tiles .tile__toggle .icon {
-	display: none;
+  display: none;
 }
 
 .what__we__do__tiles .tile__panel {
-	display: grid;
-	grid-template-rows: 1fr;
+  display: grid;
+  grid-template-rows: 1fr;
 }
 
 .what__we__do__tiles .tile__panel-inner {
-	min-height: 0;
-	overflow: hidden;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .what__we__do__tiles .tile__panel-inner > :first-child {
-	margin-block-start: var(--wp--preset--spacing--16);
+  margin-block-start: var(--wp--preset--spacing--16);
 }
 
 .what__we__do__tiles.is-ready .tile__toggle {
-	cursor: pointer;
+  cursor: pointer;
 }
 
 .what__we__do__tiles.is-ready .tile__toggle .icon {
-	display: block;
-	flex-shrink: 0;
+  display: block;
+  flex-shrink: 0;
 }
 
 .what__we__do__tiles.is-ready .tile__panel {
-	grid-template-rows: 0fr;
-	visibility: hidden;
+  grid-template-rows: 0fr;
+  visibility: hidden;
 }
 
 .what__we__do__tiles.is-ready .tile.is-open .tile__panel {
-	grid-template-rows: 1fr;
-	visibility: visible;
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 .what__we__do__tiles.is-ready .tile.is-open .tile__toggle .icon {
-	transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.what__we__do__tiles .tile {
-		transition: transform 0.2s ease;
-	}
+  .what__we__do__tiles .tile {
+    transition: transform 0.2s ease;
+  }
 
-	.what__we__do__tiles .tile__toggle .icon {
-		transition: transform 0.25s ease;
-	}
+  .what__we__do__tiles .tile__toggle .icon {
+    transition: transform 0.25s ease;
+  }
 
-	.what__we__do__tiles.is-animated .tile__panel {
-		transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
-	}
+  .what__we__do__tiles.is-animated .tile__panel {
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
 
-	.what__we__do__tiles.is-animated .tile.is-open .tile__panel {
-		transition-delay: 0s;
-	}
+  .what__we__do__tiles.is-animated .tile.is-open .tile__panel {
+    transition-delay: 0s;
+  }
+}
+
+/* About hero */
+.about-intro {
+  padding-block: var(--wp--custom--section-space) 0;
+  background-color: var(--wp--preset--color--cream);
+}
+
+.about__intro h1 {
+  margin: 0 0 var(--wp--preset--spacing--24);
+}
+
+.about__media {
+  margin: 0;
+  padding: 0.5rem;
+  background-color: var(--wp--preset--color--white);
+  border: 1px solid var(--wp--preset--color--ink);
+  box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
+  transform: rotate(-0.4deg);
+}
+
+.about__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (min-width: 48em) {
+  .about__image {
+    aspect-ratio: 9 / 4;
+  }
 }
