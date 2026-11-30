@@ -47,9 +47,9 @@ get_header(); ?>
 	</section>
 	<section class="mission has-dots" aria-labelledby="mission-title">
 		<div class="container about__mission__inner">
-			<h2 id="about-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What We Stand For', 'esaa'))); ?></h2>
+			<h2 id="mission-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What We Stand For', 'esaa'))); ?></h2>
 
-			<div class="mission__body">
+			<div class="mission__body mission__body--wide-image">
 				<?php if ($esaa_mission_image) : ?>
 					<figure class="mission__media">
 						<?php
@@ -59,7 +59,7 @@ get_header(); ?>
 							false,
 							array(
 								'class' => 'mission__image',
-								'sizes' => '(min-width: 90em) 486px, (min-width: 60em) 34vw, 100vw',
+								'sizes' => '(min-width: 90em) 700px, (min-width: 60em) 55vw, 100vw',
 							)
 						);
 						?>
@@ -166,7 +166,7 @@ get_header(); ?>
 		</div>
 	</section>
 
-	<section class="meet__execs has-dots">
+	<section class="about-execs meet__execs has-dots">
 		<div class="container">
 			<?php
 			$esaa_execs = new WP_Query(
@@ -183,7 +183,7 @@ get_header(); ?>
 			?>
 			<?php if ($esaa_execs->have_posts()) : ?>
 				<section class="execs" aria-labelledby="execs-title">
-					<h2 id="execs-title"><?php esc_html_e('Meet Our Execs', 'esaa'); ?></h2>
+					<h2 id="execs-title" class="about__title"><?php esc_html_e('Meet Our Execs', 'esaa'); ?></h2>
 					<ul class="exec-list">
 						<?php while ($esaa_execs->have_posts()) : ?>
 							<?php $esaa_execs->the_post(); ?>
