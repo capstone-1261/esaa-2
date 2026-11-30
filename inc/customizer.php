@@ -24,6 +24,7 @@ function esaa_customize_register( $wp_customize ) {
 	$settings = array(
 		'footer_blurb'      => array( __( 'Footer blurb', 'esaa' ), 'textarea', 'sanitize_textarea_field', '' ),
 		'contact_email'     => array( __( 'Contact email', 'esaa' ), 'email', 'sanitize_email', __( 'Shown in the footer.', 'esaa' ) ),
+		'contact_form_to'   => array( __( 'Contact form sends to', 'esaa' ), 'email', 'sanitize_email', __( 'Messages from the Contact Us form go to this address. Leave empty to use the site admin email.', 'esaa' ) ),
 		'instagram_url'     => array( __( 'Instagram link', 'esaa' ), 'url', 'esc_url_raw', __( 'For example https://www.instagram.com/esaa.ab/', 'esaa' ) ),
 		'banner_slogans'    => array( __( 'Banner slogans', 'esaa' ), 'textarea', 'sanitize_textarea_field', __( 'One slogan per line. Shown in the scrolling banner on the home page.', 'esaa' ) ),
 		'events_intro'      => array( __( 'Events page intro', 'esaa' ), 'textarea', 'sanitize_textarea_field', __( 'Shown under the heading on the Events page.', 'esaa' ) ),
