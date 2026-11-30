@@ -48,6 +48,11 @@ get_header(); ?>
             </div>
         <?php endwhile; ?>
     </div>
+    <div class="contact__cta">
+        <h3>Want to join us?</h3>
+        <a href="<?php echo esc_url(home_url('contact-us')) ?>">Contact esaa</a>
+        <p>or <a href="<?php echo esc_url(home_url('about-us')) ?>">learn more about who we are</a></p>
+    </div>
 </main>
 
 <?php get_footer(); ?>
