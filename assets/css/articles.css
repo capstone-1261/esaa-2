@@ -127,6 +127,10 @@ ul, ol {
 		border: 1px solid var(--wp--preset--color--navy);
 	}
 
+	.interview__video {
+		height: 11rem;
+	}
+
 }
 
 /* Flex cards on 1024px screen */

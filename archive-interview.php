@@ -15,19 +15,27 @@ get_header(); ?>
         <?php esaa_the_archive_intro(); ?>
 
         <?php if (have_posts()) : ?>
-            <ul class="card-grid">
+            <ul class="articles__card-grid">
                 <?php while (have_posts()) : ?>
                     <?php the_post(); ?>
-                    <?php if (!has_post_thumbnail()) : ?>
-                        <?php
-                        $embed_code = wp_oembed_get(esc_html(esaa_field('video_url')), array('width' => ""));
+                    <li>
+                        <article class="articles__card">
+                            <?php if (has_post_thumbnail()) : ?>
+                                <?php the_post_thumbnail('medium_large', array('alt' => '')); ?>
+                            <?php else: ?>
+                                <div class="interview__video">
+                                    <?php
+                                    $embed_code = wp_oembed_get(esc_html(esaa_field('video_url')), array('width' => ""));
 
-                        if ($embed_code) {
-                            echo $embed_code;
-                        }
-                        ?>
-                    <?php endif; ?>
-                    <li><?php get_template_part('template-parts/card', 'event', array('heading_level' => 2)); ?></li>
+                                    if ($embed_code) {
+                                        echo $embed_code;
+                                    }
+                                    ?>
+                                </div>
+                            <?php endif; ?>
+                            <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+                        </article>
+                    </li>
                 <?php endwhile; ?>
             </ul>
             <?php get_template_part('template-parts/pagination'); ?>
