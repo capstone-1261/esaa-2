@@ -1,0 +1,358 @@
+/*
+ * Home page (front-page.php), loaded only on that page. Hi-Fi: Figma, Playground page, frames "Home" (1440)
+ * and "Home - Mobile High-fi" (320). Shared pieces (buttons, dotted background) are in components.css.
+ */
+
+/* Hero: heading, intro, two buttons and a photo in a tilted white frame. Stacked on phones, side by side from 48em. */
+.hero {
+	padding-block: var(--wp--custom--section-space) calc(var(--wp--custom--section-space) + var(--wp--preset--spacing--16));
+	background-color: var(--wp--preset--color--cream);
+}
+
+.hero__inner {
+	display: grid;
+	gap: var(--wp--preset--spacing--32);
+	align-items: center;
+}
+
+.hero__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--step-6);
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+/* Second line of the heading. Orange passes contrast only as large text (3.7:1 on cream), which this always is. */
+.hero__highlight {
+	display: block;
+	color: var(--wp--preset--color--orange);
+}
+
+.hero__text {
+	max-width: var(--wp--custom--measure);
+	margin-block: var(--wp--preset--spacing--16) 0;
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+.hero__actions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--16);
+	margin-block-start: var(--wp--preset--spacing--24);
+}
+
+.hero__media {
+	margin: 0;
+	padding: var(--wp--preset--spacing--8);
+	border: 1px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--white);
+	box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--ink);
+	transform: rotate(1deg);
+}
+
+.hero__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+@media (min-width: 30em) {
+	.hero__actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.hero__image {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* From tablet width the text and photo sit side by side, so the photo no longer fills the screen. */
+@media (min-width: 48em) {
+	.hero__inner {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--wp--custom--grid--gutter);
+	}
+
+	.hero__media {
+		padding: var(--wp--preset--spacing--12);
+		transform: rotate(-1deg);
+	}
+}
+
+@media (min-width: 60em) {
+	.hero__image {
+		aspect-ratio: 8 / 5;
+	}
+}
+
+/* From 75em the photo takes the wider column, as in the 1440 frame (5 + 7 of the 12 columns). */
+@media (min-width: 75em) {
+	.hero__inner {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+}
+
+/*
+ * Slogan banner: a tilted navy band across the edge between the hero and the next section. The slogans scroll
+ * sideways and stop by themselves after 15 seconds on screen; the round button pauses and restarts them
+ * (WCAG 2.2.2), see slogan-banner.js. Without JavaScript, or when the visitor prefers reduced motion, the band
+ * stays still and shows each slogan once, wrapping onto more lines.
+ */
+.slogan-banner {
+	--focus-ring: var(--wp--preset--color--gold);
+	position: relative;
+	z-index: 1;
+	margin-block: -1.25rem;
+	overflow-x: clip;
+}
+
+.slogan-banner__band {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: calc(100% + 4rem);
+	min-height: 2.5rem;
+	margin-inline: -2rem;
+	padding: var(--wp--preset--spacing--8) calc(2rem + var(--wp--custom--grid--margin));
+	background: var(--wp--preset--color--navy);
+	transform: rotate(-2deg);
+}
+
+.slogan-banner__track {
+	display: flex;
+	flex-grow: 1;
+}
+
+.slogan-banner__list {
+	display: flex;
+	flex-wrap: wrap;
+	flex-shrink: 0;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--8) 0;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.slogan-banner__list[aria-hidden="true"] {
+	display: none;
+}
+
+.slogan-banner__item {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--8);
+	padding-inline-end: var(--wp--preset--spacing--8);
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--anton);
+	font-size: var(--wp--preset--font-size--step-2);
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.slogan-banner__item .icon {
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	color: var(--wp--preset--color--orange);
+}
+
+/*
+ * Pause / Play: a solid gold circle at the end of the band, lined up with the page edge. Gold on the navy band and
+ * the navy icon on gold are both 7.4:1 (UI parts need 3:1, WCAG 1.4.11). It is never shown half see-through, which
+ * would cut that contrast and look disabled. Shown by slogan-banner.js.
+ */
+.slogan-banner__toggle {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: calc(2rem + var(--wp--custom--grid--margin));
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--gold);
+	color: var(--wp--preset--color--navy);
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.slogan-banner__toggle:hover {
+	background: var(--wp--preset--color--white);
+}
+
+/*
+ * With a mouse, the button fades in while the band is hovered or the button has keyboard focus, so keyboard users
+ * always see what they are on. Touch screens can't hover, so there it always shows.
+ */
+@media (hover: hover) and (pointer: fine) {
+	.slogan-banner__toggle {
+		opacity: 0;
+	}
+
+	.slogan-banner:hover .slogan-banner__toggle,
+	.slogan-banner__toggle:focus-visible {
+		opacity: 1;
+	}
+}
+
+.slogan-banner__toggle[hidden],
+.slogan-banner__toggle .icon--play,
+.slogan-banner.is-paused .slogan-banner__toggle .icon--pause {
+	display: none;
+}
+
+.slogan-banner.is-paused .slogan-banner__toggle .icon--play {
+	display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js .slogan-banner__band {
+		padding-inline: 0;
+	}
+
+	.js .slogan-banner__track {
+		flex-grow: 0;
+		flex-shrink: 0;
+		animation: slogan-scroll 40s linear infinite;
+	}
+
+	.js .slogan-banner__list {
+		flex-wrap: nowrap;
+		width: auto;
+	}
+
+	.js .slogan-banner__list[aria-hidden="true"] {
+		display: flex;
+	}
+
+	.slogan-banner.is-paused .slogan-banner__track {
+		animation-play-state: paused;
+	}
+}
+
+/* Nothing moves with reduced motion, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+	.slogan-banner__toggle {
+		display: none;
+	}
+}
+
+@keyframes slogan-scroll {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (min-width: 60em) {
+	.slogan-banner__band {
+		transform: rotate(-1.5deg);
+	}
+}
+
+/*
+ * Change Starts Here: heading, a photo, the What We Do and Why It Matters tiles and a Learn more button.
+ * The extra space on top leaves room for the slogan banner, which overlaps this section.
+ */
+.change {
+	padding-block: calc(var(--wp--custom--section-space) + var(--wp--preset--spacing--24)) var(--wp--custom--section-space);
+	background-color: var(--wp--preset--color--white);
+}
+
+.change__title {
+	margin: 0 0 var(--wp--preset--spacing--32);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-5);
+	letter-spacing: -0.012em;
+	text-wrap: balance;
+}
+
+.change__body {
+	display: grid;
+	gap: var(--wp--preset--spacing--32);
+}
+
+.change__media {
+	margin: 0;
+}
+
+.change__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border: 1px solid var(--wp--preset--color--ink);
+}
+
+/* Tiles stretch to the column; the button sits centred under them on phones and on the left from 60em. */
+.change__tiles {
+	display: grid;
+	gap: var(--wp--preset--spacing--24);
+	justify-items: center;
+}
+
+.change__tiles .tile {
+	justify-self: stretch;
+}
+
+/* Tablets: the photo is still full width above the tiles, so a wider crop keeps it from filling the screen. */
+@media (min-width: 48em) {
+	.change__image {
+		aspect-ratio: 2 / 1;
+	}
+}
+
+@media (min-width: 60em) {
+	.change__title {
+		margin-block-end: var(--wp--preset--spacing--40);
+	}
+
+	.change__body {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		column-gap: var(--wp--custom--grid--gutter);
+	}
+
+	/* The photo matches the height of the tiles column next to it. */
+	.change__media,
+	.change__image {
+		height: 100%;
+	}
+
+	.change__image {
+		aspect-ratio: auto;
+	}
+
+	.change__tiles {
+		gap: var(--wp--preset--spacing--32);
+		align-content: center;
+		justify-items: start;
+	}
+}
+
+/* Upcoming Events (gold) and Latest Articles (cream): handwritten heading with a link, then a row of cards. */
+.events,
+.articles {
+	padding-block: var(--wp--custom--section-space);
+}
+
+.events {
+	background-color: var(--wp--preset--color--gold);
+}
+
+.articles {
+	background-color: var(--wp--preset--color--cream);
+}
+
+.events__empty {
+	margin: 0;
+}
