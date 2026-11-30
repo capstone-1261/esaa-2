@@ -28,8 +28,12 @@ $esaa_email = sanitize_email( (string) esaa_field( 'email' ) );
 	<div class="contact-card__text">
 		<p class="contact-card__name"><?php the_title(); ?></p>
 		<?php if ( $esaa_email ) : ?>
-			<?php // antispambot() turns the address into HTML entities, which browsers show normally but simple scrapers miss. ?>
-			<a class="contact-card__email" href="mailto:<?php echo antispambot( $esaa_email ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized email, encoded by antispambot(). ?>"><?php echo antispambot( $esaa_email ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above. ?></a>
+			<?php
+			// antispambot() turns the address into HTML entities, which browsers show normally but simple scrapers miss.
+			// In the visible text, <wbr> lets a long address break after the @ instead of in the middle of a word.
+			list( $esaa_user, $esaa_domain ) = explode( '@', $esaa_email, 2 );
+			?>
+			<a class="contact-card__email" href="mailto:<?php echo antispambot( $esaa_email ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized email, encoded by antispambot(). ?>"><?php echo antispambot( $esaa_user ) . '@<wbr>' . antispambot( $esaa_domain ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above. ?></a>
 		<?php endif; ?>
 	</div>
 </div>

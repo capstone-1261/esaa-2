@@ -39,7 +39,8 @@
 
 /*
  * Message form: a blue paper card with a navy border and hard navy shadow, tilted 1deg. It straightens while someone
- * is typing in it (the same turn as the nav strip and the FAQ boxes).
+ * is typing in it (the same turn as the nav strip and the FAQ boxes), and once they press or focus anything in it,
+ * including the Message box's resize handle, a small script adds .is-in-use so it stays straight from then on.
  */
 .contact-form {
 	position: relative;
@@ -51,7 +52,8 @@
 	transition: transform 0.3s linear;
 }
 
-.contact-form:focus-within {
+.contact-form:focus-within,
+.contact-form.is-in-use {
 	transform: none;
 }
 
@@ -243,16 +245,33 @@ textarea.field__input {
 		column-gap: var(--wp--custom--grid--gutter);
 	}
 
+	/* Half the tilt on desktop: the taller card swings further at its corners and crowded the gap to column 7. */
 	.contact-form {
 		grid-column: 1 / span 6;
 		padding: var(--wp--preset--spacing--24);
 		box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
+		transform: rotate(0.5deg);
 	}
 
-	/* Columns 7 to 12; the heading starts a little lower than the form, as in the 1440 frame. */
+	/*
+	 * Columns 7 to 12; the heading starts a little lower than the form, as in the 1440 frame. The extra space on the
+	 * left clears the form's 8px shadow, so the gap between the two reads like the Figma (about 26px).
+	 */
 	.team-contacts {
 		grid-column: 7 / span 6;
 		padding-block-start: var(--wp--preset--spacing--40);
+		padding-inline-start: var(--wp--preset--spacing--16);
+	}
+
+	/* Until 75em the half-width column is too narrow for two cards side by side, so they stack. */
+	.team-contacts__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (min-width: 75em) {
+	.team-contacts__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -352,4 +371,15 @@ textarea.field__input {
 
 .faq .wp-block-details > :not(summary):last-child {
 	padding-block-end: var(--wp--preset--spacing--16);
+}
+
+/* Desktop: half the tilt. The boxes run the full 1200px, so even 0.5deg lifts one end by about 10px. */
+@media (min-width: 60em) {
+	.faq .wp-block-details {
+		--faq-tilt: -0.25deg;
+	}
+
+	.faq .wp-block-details:nth-child(even) {
+		--faq-tilt: 0.25deg;
+	}
 }

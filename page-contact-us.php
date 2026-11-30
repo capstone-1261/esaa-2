@@ -136,6 +136,13 @@ get_header(); ?>
 					<?php wp_nonce_field( 'esaa_contact', 'esaa_contact_nonce', false ); ?>
 					<button class="button contact-form__submit" type="submit"><?php esc_html_e( 'Send message', 'esaa' ); ?></button>
 				</form>
+				<?php
+				// Keeps the card straight once someone starts using it. Pressing the Message box's resize handle doesn't
+				// focus the box, so :focus-within alone would let the card tilt back while it is being resized.
+				wp_print_inline_script_tag(
+					"( function () { var form = document.getElementById( 'contact-form' ); var use = function () { form.classList.add( 'is-in-use' ); }; form.addEventListener( 'pointerdown', use, { once: true } ); form.addEventListener( 'focusin', use, { once: true } ); }() );"
+				);
+				?>
 			</section>
 
 			<?php if ( $esaa_execs->have_posts() ) : ?>
