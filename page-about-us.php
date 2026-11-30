@@ -45,7 +45,7 @@ get_header(); ?>
 			<?php endwhile; ?>
 		</div>
 	</section>
-	<section class="mission has-dots" aria-labelledby="mission-title">
+	<section class="mission what_we_stand_for has-dots" aria-labelledby="mission-title">
 		<div class="container about__mission__inner">
 			<h2 id="mission-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What We Stand For', 'esaa'))); ?></h2>
 
@@ -85,8 +85,8 @@ get_header(); ?>
 					esaa_the_button(
 						esaa_field('mission_link'),
 						array(
-							'url'   => esaa_page_url('about-us'),
-							'title' => __('Learn more', 'esaa'),
+							'url'   => esaa_page_url('page-contact-us'),
+							'title' => __('Contact ESAA', 'esaa'),
 						)
 					);
 					?>
@@ -96,8 +96,8 @@ get_header(); ?>
 	</section>
 
 	<section class="mission has-dots" aria-labelledby="mission-title">
-		<div class="container about__hero__inner">
-			<h2 id="about-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What we do', 'esaa'))); ?></h2>
+		<div class="container">
+			<h2 id="about-title" class="about__title what_we_do__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What we do', 'esaa'))); ?></h2>
 
 			<div class="mission__body mission__body--wide-intro">
 				<div class="tile main__tile">
@@ -195,6 +195,8 @@ get_header(); ?>
 			<?php endif; ?>
 		</div>
 	</section>
+
+	<?php get_template_part( 'template-parts/cta' ); ?>
 </main>
 
 <?php get_footer(); ?>

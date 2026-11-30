@@ -100,12 +100,16 @@
 }
 
 .about__title {
-  margin: 0 0 var(--wp--preset--spacing--32);
+  margin: 0 0 var(--wp--preset--spacing--4);
   color: var(--wp--preset--color--navy);
   font-size: var(--wp--preset--font-size--step-5);
   letter-spacing: -0.012em;
   text-wrap: balance;
   font-family: var(--wp--preset--font-family--handwritten);
+}
+
+.what_we_do__title {
+  margin: 0 0 var(--wp--preset--spacing--32);
 }
 
 .mission__body {
@@ -187,12 +191,12 @@
   }
 
   .mission__body.mission__body--wide-image {
-		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-	}
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
 
-	.mission__body--wide-image .mission__tiles {
-		max-width: 32rem;
-	}
+  .mission__body--wide-image .mission__tiles {
+    max-width: 32rem;
+  }
 }
 
 /* What we do: tiles */
@@ -375,107 +379,116 @@
 }
 
 .about-execs {
-	padding-block: var(--wp--custom--section-space);
-	background-color: var(--wp--preset--color--gold);
+  padding-block: var(--wp--custom--section-space);
+  background-color: var(--wp--preset--color--gold);
 }
 
 .about-execs .execs h2 {
-	margin: 0 0 var(--wp--preset--spacing--40);
+  margin: 0 0 var(--wp--preset--spacing--40);
 }
 
 .exec-list {
-	display: grid;
-	gap: var(--wp--preset--spacing--56);
-	margin: 0;
-	padding: 0;
-	list-style: none;
+  display: grid;
+  gap: var(--wp--preset--spacing--56);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .exec-card {
-	display: grid;
-	align-items: start;
+  display: grid;
+  align-items: start;
 }
 
 /* The photo card, with a strip of orange tape on top. */
 .exec-card__profile {
-	position: relative;
-	z-index: 1;
-	padding: 0.75rem 0.75rem 1rem;
-	background-color: var(--wp--preset--color--cream);
-	border: 2px solid var(--wp--preset--color--ink);
-	box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
-	transform: rotate(-1deg);
+  position: relative;
+  z-index: 1;
+  padding: 0.75rem 0.75rem 1rem;
+  background-color: var(--wp--preset--color--cream);
+  border: 2px solid var(--wp--preset--color--ink);
+  box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
+  transform: rotate(-1deg);
 }
 
 .exec-card__profile::before {
-	content: "";
-	position: absolute;
-	top: -1.15rem;
-	left: 3.25rem;
-	width: 5rem;
-	height: 1.5rem;
-	background-color: var(--wp--preset--color--orange);
-	transform: rotate(-2deg);
+  content: "";
+  position: absolute;
+  top: -1.15rem;
+  left: 3.25rem;
+  width: 5rem;
+  height: 1.5rem;
+  background-color: var(--wp--preset--color--orange);
+  transform: rotate(-2deg);
 }
 
 .exec-card__photo {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 1 / 1.05;
-	object-fit: cover;
-	border: 1px solid var(--wp--preset--color--ink);
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  border: 1px solid var(--wp--preset--color--ink);
 }
 
 .exec-card__name {
-	margin: var(--wp--preset--spacing--16) 0 0;
-	color: var(--wp--preset--color--navy);
+  margin: var(--wp--preset--spacing--16) 0 0;
+  color: var(--wp--preset--color--navy);
 }
 
 .exec-card__details {
-	margin: var(--wp--preset--spacing--4) 0 0;
-	color: var(--wp--preset--color--text);
+  margin: var(--wp--preset--spacing--4) 0 0;
+  color: var(--wp--preset--color--text);
 }
 
 .exec-card__note {
-	margin: -1.25rem var(--wp--preset--spacing--16) 0;
-	padding: calc(var(--wp--preset--spacing--16) + 1.25rem) var(--wp--preset--spacing--16) var(--wp--preset--spacing--16);
-	background-color: var(--wp--preset--color--grey-100);
-	border: 1px solid black;
-	transform: rotate(0.5deg);
+  margin: -1.25rem var(--wp--preset--spacing--16) 0;
+  padding: calc(var(--wp--preset--spacing--16) + 1.25rem)
+    var(--wp--preset--spacing--16) var(--wp--preset--spacing--16);
+  background-color: var(--wp--preset--color--grey-100);
+  border: 1px solid black;
+  transform: rotate(0.5deg);
 }
 
 .exec-card__bio > :first-child {
-	margin-top: 0;
+  margin-top: 0;
 }
 
 .exec-card__bio > :last-child {
-	margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .exec-card__quote {
-	margin: var(--wp--preset--spacing--16) 0 0;
-	font-style: italic;
-	font-size: 0.875rem;
+  margin: var(--wp--preset--spacing--16) 0 0;
+  font-style: italic;
+  font-size: 0.875rem;
 }
 
 .exec-list > li:nth-child(even) .exec-card__profile {
-	transform: rotate(0.8deg);
+  transform: rotate(0.8deg);
 }
 
 @media (min-width: 60em) {
-	.exec-list {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--wp--preset--spacing--32);
-	}
+  .exec-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--wp--preset--spacing--32);
+  }
 
-	.exec-card {
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-		align-items: center;
-	}
+  .exec-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+  }
 
-	.exec-card__note {
-		margin: 0 0 0 -1rem;
-		padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--16) var(--wp--preset--spacing--16) calc(var(--wp--preset--spacing--16) + 1.25rem);
-	}
+  .exec-card__note {
+    margin: 0 0 0 -1rem;
+    padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--16)
+      var(--wp--preset--spacing--16)
+      calc(var(--wp--preset--spacing--16) + 1.25rem);
+  }
+}
+
+
+
+.what_we_stand_for {
+  padding-bottom: 0;
 }
