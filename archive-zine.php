@@ -42,11 +42,7 @@ get_header(); ?>
             </p>
         <?php endif; ?>
     </div>
-    <div class="contact__cta">
-        <h3>Want to join us?</h3>
-        <a href="<?php echo esc_url(home_url('contact-us')) ?>">Contact esaa</a>
-        <p>or <a href="<?php echo esc_url(home_url('about-us')) ?>">learn more about who we are</a></p>
-    </div>
+    <?php get_template_part('template-parts/cta'); ?>
 </main>
 
 <?php get_footer(); ?>
