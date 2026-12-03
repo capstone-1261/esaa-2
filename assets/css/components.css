@@ -326,3 +326,109 @@
 		box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
 	}
 }
+
+/*
+ * Pagination (template-parts/pagination.php): Previous, numbered boxes and Next, centred, with "Page 1 of 4 -
+ * 48 items" underneath. White boxes with an ink border and a small hard shadow; the current page is navy. On the
+ * first or last page the missing Previous or Next stays in place as a light blue box with no shadow.
+ */
+.pagination {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--wp--preset--spacing--12);
+	margin-block-start: var(--wp--preset--spacing--56);
+}
+
+.pagination__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--8);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--12);
+	border: 1px solid var(--wp--preset--color--ink);
+	border-radius: var(--wp--custom--radius--field);
+	background: var(--wp--preset--color--white);
+	box-shadow: 2px 2px 0 var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--ink);
+	font-size: var(--wp--preset--font-size--step-minus-1);
+	line-height: 1;
+	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover lifts the box like the buttons do. */
+.pagination a.page-numbers:hover {
+	box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
+	transform: translate(-2px, -2px);
+}
+
+.pagination .current {
+	border-color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--white);
+}
+
+.pagination .dots {
+	min-width: auto;
+	padding-inline: var(--wp--preset--spacing--4);
+	border-color: transparent;
+	background: none;
+	box-shadow: none;
+}
+
+.pagination .is-disabled {
+	border-color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--blue-light);
+	box-shadow: none;
+	color: var(--wp--preset--color--navy);
+}
+
+.pagination__long {
+	display: none;
+}
+
+.pagination__status {
+	margin: 0;
+	color: var(--wp--preset--color--text);
+	font-size: var(--wp--preset--font-size--step-minus-1);
+}
+
+@media (min-width: 30em) {
+	.pagination__list {
+		gap: var(--wp--preset--spacing--16);
+	}
+
+	.pagination__short {
+		display: none;
+	}
+
+	.pagination__long {
+		display: inline;
+	}
+}
+
+@media (min-width: 48em) {
+	.pagination .page-numbers {
+		min-width: 3rem;
+		min-height: 3rem;
+		padding-inline: var(--wp--preset--spacing--16);
+		font-size: var(--wp--preset--font-size--step-0);
+	}
+
+	.pagination .dots {
+		min-width: auto;
+		padding-inline: var(--wp--preset--spacing--4);
+	}
+}
