@@ -8,7 +8,7 @@
 
 get_header(); ?>
 
-<main id="main" class="events-page">
+<main id="main" class="events-page has-dots">
 	<div class="container">
 		<header class="events-page__header">
 			<h1 class="events-page__title"><?php post_type_archive_title(); ?></h1>

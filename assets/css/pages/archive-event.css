@@ -1,7 +1,7 @@
 /*
  * Events page (archive-event.php), loaded only on that page. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames
- * "Events Page" (1440) and "Events" (320). Gold page with a navy title, then the event cards: one column on phones,
- * two from 40em, four from 75em (.card-grid in components.css).
+ * "Events Page" (1440) and "Events" (320). Gold dotted paper like the Home sections (.has-dots in components.css),
+ * a navy title, then the event cards: one column on phones, two from 40em, four from 75em (.card-grid).
  */
 
 .events-page {
