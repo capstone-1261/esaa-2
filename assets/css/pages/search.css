@@ -1,0 +1,49 @@
+/*
+ * Search results (search.php), loaded only on that page. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames "Results"
+ * (1440 and 320). Gold dotted paper like the Events page, a navy title, then the result cards: one column on phones,
+ * two from 40em, four from 75em (.card-grid in components.css).
+ */
+
+.search-page {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--custom--section-space);
+	background-color: var(--wp--preset--color--gold);
+}
+
+.search-page__header {
+	margin-block-end: var(--wp--preset--spacing--56);
+}
+
+/* Long searches wrap instead of pushing the page wider. */
+.search-page__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	letter-spacing: -0.012em;
+	overflow-wrap: anywhere;
+}
+
+/* More room between rows, since each card's label or tape sits near its top edge. */
+.search-page__grid {
+	row-gap: var(--wp--preset--spacing--56);
+}
+
+.search-page__empty {
+	max-width: var(--wp--custom--measure);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+.search-page__empty p {
+	margin: 0 0 var(--wp--preset--spacing--24);
+}
+
+.search-page__empty .search-form {
+	max-width: 30rem;
+	font-size: var(--wp--preset--font-size--step-0);
+}
+
+@media (min-width: 60em) {
+	.search-page {
+		padding-block-start: var(--wp--preset--spacing--56);
+	}
+}

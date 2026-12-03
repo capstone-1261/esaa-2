@@ -77,3 +77,19 @@ function esaa_the_event_when( $post_id = null ) {
 		esc_html( implode( ' · ', $parts ) )
 	);
 }
+
+/**
+ * Prints a card's short summary (about 20 words of the excerpt) and a "Learn more" cue, for search result cards.
+ * The cue is not a second link: the title link already covers the whole card, so screen readers skip it.
+ *
+ * @param int $words Most words to show.
+ */
+function esaa_the_card_summary( $words = 20 ) {
+	$summary = wp_trim_words( get_the_excerpt(), $words, '…' );
+
+	if ( $summary ) {
+		printf( '<p class="card__summary">%s</p>', esc_html( $summary ) );
+	}
+
+	printf( '<span class="card__more" aria-hidden="true"><span class="card__more-text">%s</span> &rarr;</span>', esc_html__( 'Learn more', 'esaa' ) );
+}

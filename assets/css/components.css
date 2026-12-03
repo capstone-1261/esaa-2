@@ -432,3 +432,33 @@
 		padding-inline: var(--wp--preset--spacing--4);
 	}
 }
+
+/*
+ * Search result cards (.card--result): a short summary and an underlined "Learn more" after the meta line. Event
+ * cards there swap the tape for an "Event" label, so every result in a mixed list says what it is.
+ */
+.card--event.card--result::before {
+	content: none;
+}
+
+.card__summary {
+	margin: var(--wp--preset--spacing--4) 0 0;
+	color: var(--wp--preset--color--navy);
+	line-height: 1.6;
+}
+
+.card__more {
+	margin-block-start: var(--wp--preset--spacing--4);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-minus-1);
+	font-weight: 700;
+}
+
+.card__more-text {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.card:has(.card__link:hover) .card__more-text {
+	text-decoration-thickness: 2px;
+}
