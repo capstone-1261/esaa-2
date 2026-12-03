@@ -1,0 +1,111 @@
+/*
+ * Single event (single-event.php), loaded only on event pages. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames
+ * "Events Page / Detailed" (1440) and "Event Details" (320). Cream band with the breadcrumbs, title, image and
+ * details; from 60em the image takes columns 1 to 6 and the title and details columns 7 to 12. Then a light blue
+ * band with four other upcoming events.
+ */
+
+.event-page {
+	padding-block-end: var(--wp--custom--section-space);
+	background-color: var(--wp--preset--color--cream);
+}
+
+.event-detail {
+	display: grid;
+	gap: var(--wp--preset--spacing--24);
+}
+
+.event-detail__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-4);
+	letter-spacing: -0.02em;
+}
+
+/* The poster keeps its own shape, so text on it is never cropped. */
+.event-detail__image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.event-detail__info {
+	max-width: var(--wp--custom--measure);
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+.event-detail__facts {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.event-detail__facts strong {
+	font-weight: 700;
+}
+
+.event-detail__content {
+	margin-block-start: var(--wp--preset--spacing--24);
+}
+
+.event-detail__content > * {
+	margin-block: 0;
+}
+
+.event-detail__content > * + * {
+	margin-block-start: var(--wp--preset--spacing--24);
+}
+
+/* articles.css turns list bullets off everywhere; an event description keeps them. */
+.event-detail__content ul {
+	padding-inline-start: 1.25em;
+	list-style: disc;
+}
+
+.event-detail__content ol {
+	padding-inline-start: 1.25em;
+	list-style: decimal;
+}
+
+.event-page__back {
+	margin: var(--wp--preset--spacing--40) 0 0;
+	text-align: center;
+}
+
+.event-page__back a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--wp--preset--color--navy);
+	font-weight: 700;
+}
+
+.other-events {
+	padding-block: var(--wp--custom--section-space);
+	background-color: var(--wp--preset--color--blue-light);
+}
+
+@media (min-width: 60em) {
+	.event-page .breadcrumbs {
+		margin-block-end: var(--wp--preset--spacing--40);
+	}
+
+	.event-detail--has-image {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: auto 1fr;
+		gap: var(--wp--preset--spacing--16) var(--wp--custom--grid--gutter);
+		align-items: start;
+	}
+
+	.event-detail--has-image .event-detail__image {
+		grid-row: 1 / span 2;
+		grid-column: 1;
+	}
+
+	.event-detail--has-image .event-detail__title,
+	.event-detail--has-image .event-detail__info {
+		grid-column: 2;
+	}
+}
