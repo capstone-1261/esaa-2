@@ -2,6 +2,9 @@
 /**
  * Numbered pagination plus "Page 1 of 4 - 48 items". Prints nothing when everything fits on one page.
  * Pass array( 'query' => $custom_query ) for a custom WP_Query; defaults to the main query.
+ * Styles: .pagination (nav), .page-numbers (ul), .current, .next, .prev in assets/css/articles.css
+ * 
+ * Load when call: get_template_part('template-parts/pagination')
  *
  * @package esaa
  */
