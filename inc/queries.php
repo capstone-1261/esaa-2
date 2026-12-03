@@ -38,7 +38,8 @@ function esaa_upcoming_events_args( $args = array() ) {
 }
 
 /**
- * Adjusts the main query on listing pages: 12 items per page, and only upcoming events on /events/.
+ * Adjusts the main query on listing pages: 12 items per page, only upcoming events on /events/, and search
+ * results limited to the site's content (events, articles and pages, not media files or the unused blog posts).
  *
  * @param WP_Query $query The query WordPress is about to run.
  */
@@ -55,6 +56,11 @@ function esaa_listing_queries( $query ) {
 		$upcoming = esaa_upcoming_events_args();
 		$query->set( 'meta_query', $upcoming['meta_query'] );
 		$query->set( 'orderby', $upcoming['orderby'] );
+	}
+
+	if ( $query->is_search() ) {
+		$query->set( 'post_type', array( 'event', 'zine', 'interview', 'past_event', 'page' ) );
+		$query->set( 'posts_per_page', 12 );
 	}
 }
 add_action( 'pre_get_posts', 'esaa_listing_queries' );
