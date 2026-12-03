@@ -48,7 +48,7 @@ $esaa_fields = array(
 
 get_header(); ?>
 
-<main id="main" class="contact-page">
+<main id="main" class="contact-page has-dots">
 	<div class="container">
 		<header class="contact-page__header">
 			<h1 class="contact-page__title"><?php the_title(); ?></h1>

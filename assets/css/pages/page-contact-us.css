@@ -1,6 +1,7 @@
 /*
  * Contact Us page (page-contact-us.php), loaded only on that page. Hi-Fi: Figma, "Hi-Fi Prototype" page, frames
- * "Contact" (1440 and 320). Gold page; on desktop the message form takes columns 1 to 6 of the 12-column grid.
+ * "Contact" (1440 and 320). Gold dotted page (.has-dots, like the listing pages); on desktop the message form takes
+ * columns 1 to 6 of the 12-column grid.
  */
 
 .contact-page {
