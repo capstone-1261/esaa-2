@@ -1,11 +1,15 @@
 /*
- * Breadcrumbs: one small line above the page title, for example "Events / Youth Art Show" (lo-fi Events-Detailed).
+ * Breadcrumbs: one line above the page title, for example "Events / Rally at the Legislature" (Figma component
+ * "Breadcrumbs", used on the Hi-Fi event and article pages). Anton, like the nav. The design greys out the parent
+ * link, but that grey on cream is 2.7:1, so it uses the body text colour (8.4:1) and the current page is ink.
  * The list stays an ordered list for screen readers; it just doesn't look like one.
  */
 
 .breadcrumbs {
 	margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--24);
-	font-size: var(--wp--preset--font-size--step-minus-1);
+	font-family: var(--wp--preset--font-family--anton);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.3;
 }
 
 .breadcrumbs ol {
@@ -33,7 +37,11 @@
 	text-decoration: underline;
 }
 
-/* The last item is the page you're on: plain text in a darker colour, not styled as a link. */
+.breadcrumbs li > span {
+	color: var(--wp--preset--color--text);
+}
+
+/* The last item is the page you're on: a darker colour, not styled as a link. */
 .breadcrumbs [aria-current="page"] {
 	color: var(--wp--preset--color--ink);
 }
