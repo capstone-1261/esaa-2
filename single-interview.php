@@ -8,7 +8,7 @@
 
 get_header(); ?>
 
-<main id="main" class="has-dots">
+<main id="main">
     <div class="container">
         <?php while (have_posts()) : ?>
             <?php the_post(); ?>
