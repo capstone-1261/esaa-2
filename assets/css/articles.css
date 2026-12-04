@@ -194,56 +194,6 @@ h1 {
 	margin-block-end: var(--wp--preset--spacing--40);
 }
 
-/* Pagination */
-.pagination {
-	text-align: center;
-		margin: 2.5rem 0 3rem 0;
-
-	.page-numbers {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		text-decoration: none;
-		gap: var(--wp--preset--spacing--16);
-
-		li {
-			text-decoration: none;
-			max-height: var(--wp--preset--spacing--40);
-			background-color: var(--wp--preset--color--white);
-			border: 2px solid var(--wp--preset--color--navy);
-			box-shadow: 2px 2px 0px 0px var(--wp--preset--color--ink);
-		}
-
-		li:has(.current) {
-			color: var(--wp--preset--color--white);
-			background-color: var(--wp--preset--color--navy);
-		}
-
-		li:has(.next) {
-			background-color: var(--wp--preset--color--gold);
-		}
-
-		li:has(.prev) {
-			background-color: var(--wp--preset--color--blue-light);
-		}
-	}
-}
-
-.page-numbers > li > a, .current {
-	padding: 7px var(--wp--preset--spacing--16);
-}
-
-/* Pagination animation */
-.page-numbers > li > a:hover, .page-numbers > li > a:focus-visible {
-	background-color: var(--wp--preset--color--red);
-	padding: 6px var(--wp--preset--spacing--16);
-}
-
-/* Adjust a link position */
-.page-numbers > li > a::after {
-	z-index: -1;
-}
 
 /* Media Queries */
 @media (min-width: 40em) {
@@ -259,9 +209,6 @@ h1 {
 	margin-top: var(--wp--preset--spacing--24);
 	}
 
-	.pagination {
-		margin: 2rem 0 4rem 0;
-	}
 }
 
 @media (min-width: 75em) {
