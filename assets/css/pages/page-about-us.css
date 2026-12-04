@@ -190,12 +190,9 @@
     justify-items: start;
   }
 
-  .mission__body .mission__body--wide-image {
+  /* What We Stand For: photo in columns 1 to 7, Our Mission and Our Vision in 8 to 12. */
+  .mission__body.mission__body--wide-image {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-
-  .mission__body--wide-image .mission__tiles {
-    max-width: 32rem;
   }
   .mission__body.mission__body--wide-intro {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
