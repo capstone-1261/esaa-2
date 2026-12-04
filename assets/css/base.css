@@ -88,7 +88,6 @@ a {
 .container {
 	width: min(100% - 2 * var(--wp--custom--grid--margin), var(--wp--custom--grid--content-max));
 	margin-inline: auto;
-	margin-bottom: var(--wp--preset--spacing--56);
 }
 
 /* Layout grid: 6 columns on mobile, 12 from 48em (768px), gutters 16px to 24px. */
@@ -101,10 +100,6 @@ a {
 @media (min-width: 48em) {
 	.grid {
 		grid-template-columns: repeat(var(--wp--custom--grid--columns-desktop), minmax(0, 1fr));
-	}
-	
-	.container {
-		margin-bottom: var(--wp--preset--spacing--80);
 	}
 }
 

@@ -85,6 +85,12 @@ h1 {
 	}
 }
 
+/* Zines, Interviews and Past Events listings: space under the cards and pagination before the Join us band, the same
+ * as the Events page. (The top space comes from the h1 margin above.) */
+.articles-archive {
+	padding-block-end: var(--wp--custom--section-space);
+}
+
 /* Grid for all cards in Articles pages */
 .articles__card-grid {
 	display: grid;

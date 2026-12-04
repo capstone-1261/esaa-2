@@ -10,7 +10,7 @@
 get_header(); ?>
 
 <main id="main" class="has-dots">
-    <div class="container">
+    <div class="container articles-archive">
         <h1><?php post_type_archive_title(); ?></h1>
         <?php esaa_the_archive_intro(); ?>
 
