@@ -190,12 +190,20 @@
     justify-items: start;
   }
 
-  .mission__body.mission__body--wide-image {
+  .mission__body .mission__body--wide-image {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
   .mission__body--wide-image .mission__tiles {
     max-width: 32rem;
+  }
+  .mission__body.mission__body--wide-intro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .mission__body--wide-intro .mission__tiles {
+    align-self: center;
   }
 }
 
@@ -346,7 +354,7 @@
 
 .about__media {
   margin: 0;
-  padding: 0.5rem;
+  padding: var(--wp--preset--spacing--12);
   background-color: var(--wp--preset--color--white);
   border: 1px solid var(--wp--preset--color--ink);
   box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
@@ -404,22 +412,22 @@
 .exec-card__profile {
   position: relative;
   z-index: 1;
-  padding: 0.75rem 0.75rem 1rem;
+  padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
   background-color: var(--wp--preset--color--cream);
   border: 2px solid var(--wp--preset--color--ink);
-  box-shadow: 4px 4px 0 var(--wp--preset--color--ink);
+  box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--ink);
   transform: rotate(-1deg);
 }
 
 .exec-card__profile::before {
   content: "";
   position: absolute;
-  top: -1.15rem;
-  left: 3.25rem;
-  width: 5rem;
+  inset-block-start: -0.75rem;
+  inset-inline-start: 50%;
+  width: 5.625rem;
   height: 1.5rem;
-  background-color: var(--wp--preset--color--orange);
-  transform: rotate(-2deg);
+  background: url("../../images/card-tape.svg") center / 100% 100% no-repeat;
+  transform: translateX(-50%);
 }
 
 .exec-card__photo {
@@ -486,8 +494,6 @@
       calc(var(--wp--preset--spacing--16) + 1.25rem);
   }
 }
-
-
 
 .what_we_stand_for {
   padding-bottom: 0;
