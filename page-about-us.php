@@ -85,7 +85,7 @@ get_header(); ?>
 					esaa_the_button(
 						esaa_field('mission_link'),
 						array(
-							'url'   => esaa_page_url('page-contact-us'),
+							'url'   => esaa_page_url('contact-us'),
 							'title' => __('Contact ESAA', 'esaa'),
 						)
 					);

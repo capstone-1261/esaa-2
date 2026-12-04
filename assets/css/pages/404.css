@@ -1,0 +1,88 @@
+/*
+ * Page not found (404.php), loaded only on that page. No Figma frame, so it reuses the listing pages' gold dotted
+ * paper and the paper tile (.tile in components.css): a tilted cream note with "404" in the handwritten face, then
+ * the title, a search form and links. One column on phones; from 48em the note sits to the left of the text.
+ */
+
+.not-found {
+	padding-block: var(--wp--custom--section-space) calc(var(--wp--custom--section-space) * 1.5);
+	background-color: var(--wp--preset--color--gold);
+}
+
+.not-found__inner {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	align-items: center;
+}
+
+/* Decoration only (the title says the same thing), so it's hidden from screen readers. 80px on phones to 144px. */
+.not-found__code {
+	justify-self: start;
+	margin: 0;
+	padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--32);
+	color: var(--wp--preset--color--navy);
+	font-family: var(--wp--preset--font-family--handwritten);
+	font-size: clamp(5rem, 3.857rem + 5.714vw, 9rem);
+	line-height: 1;
+	transform: rotate(-2deg);
+}
+
+.not-found__content {
+	min-width: 0;
+}
+
+.not-found__title {
+	margin: 0;
+	color: var(--wp--preset--color--navy);
+	letter-spacing: -0.012em;
+}
+
+.not-found__text {
+	max-width: var(--wp--custom--measure);
+	margin: var(--wp--preset--spacing--16) 0 0;
+	color: var(--wp--preset--color--navy);
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+.not-found .search-form {
+	max-width: 30rem;
+	margin-block-start: var(--wp--preset--spacing--24);
+}
+
+.not-found__links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--16) var(--wp--preset--spacing--24);
+	margin: var(--wp--preset--spacing--32) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The button gets its own row until all four fit on one line, so the three text links wrap together. */
+.not-found__links li:first-child {
+	flex-basis: 100%;
+}
+
+/* Bold and underlined, with a 44px tall hit area. */
+.not-found__links a:not(.button) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	color: var(--wp--preset--color--navy);
+	font-weight: 700;
+}
+
+@media (min-width: 48em) {
+	.not-found__inner {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--wp--preset--spacing--56);
+	}
+}
+
+@media (min-width: 60em) {
+	.not-found__links li:first-child {
+		flex-basis: auto;
+	}
+}
