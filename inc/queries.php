@@ -58,3 +58,13 @@ function esaa_listing_queries( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'esaa_listing_queries' );
+
+// For avif image scaling
+function esaa_avif_quality( $quality, $mime_type ) {
+	if ( 'image/avif' === $mime_type ) {
+		return 50;
+	}
+
+	return $quality;
+}
+add_filter( 'wp_editor_set_quality', 'esaa_avif_quality', 10, 2 );
