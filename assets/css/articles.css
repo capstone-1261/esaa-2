@@ -1,4 +1,9 @@
-
+/* Dotted paper: 3px ink dots at 10% on an 18px grid (Figma "Doted Lines"), over the section's own colour. */
+/* Taken from components.css */
+.has-dots {
+	background-image: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent) 1.5px, transparent 2px);
+	background-size: 18px 18px;
+}
 
 .lead {
 	font-size: var(--wp--preset--font-size--step-1);
@@ -9,6 +14,11 @@ ul, ol {
 	list-style: none;
 	list-style-type: none;
 	padding: 0;
+}
+
+/* Adjust margin for h1 */
+h1 {
+	margin: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--24) 0;
 }
 
 /* Single zine download button */
@@ -25,9 +35,15 @@ ul, ol {
 	margin: 2rem 0 3rem 0;
 	max-width: fit-content;
 	font-size: var(--wp--preset--font-size--step-1);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.download__zine:hover {
+	color: var(--wp--preset--color--gold);
+	box-shadow: var(--wp--custom--shadow--offset-raised) var(--wp--preset--color--ink);
+	transform: translate(-2px, -2px);
 }
 
-/* Flex img and content*/
+/* Flex img and content inside the single pages*/
 @media screen and (min-width: 30rem) {
 	.single__post {
 		display: flex;
@@ -50,7 +66,7 @@ ul, ol {
 	}
 }
 
-/* Button to go back to previous page */
+/* Button to go back to previous page in single pages */
 .back__btn {
 	display: flex;
 	gap: 0.25rem;
@@ -58,7 +74,7 @@ ul, ol {
 	justify-content: center;
 }
 
-/* Container to constraint iframe */
+/* Container to constraint iframe in single interview page */
 .interview__video {
 	width: 100%;
 	height: 22rem;
@@ -69,63 +85,70 @@ ul, ol {
 	}
 }
 
-/* Contact CTA */
-.contact__cta {
-	text-align: center;
-	padding: 5rem 0;
-	margin-top: 4rem;
-	color: var(--wp--preset--color--navy);
-	background-color: var(--wp--preset--color--blue-light);
-
-	h3 {
-		margin: 0;
-		color: var(--wp--preset--color--navy);
-	}
-
-	> a {
-		display: block;
-		padding: 0.5rem 1rem;
-		margin: 1.5rem auto 0.75rem auto;
-		max-width: fit-content;
-		text-decoration: none;
-		text-transform: uppercase;
-		font-family: var(--wp--preset--font-family--anton);
-		font-size: var(--wp--preset--font-size--step-1);
-		background-color: var(--wp--preset--color--gold);
-		box-shadow: 4px 4px 0px 0px var(--wp--preset--color--navy);
-	}
-}
-
-/* Rotate cards */
+/* Grid for all cards in Articles pages */
 .articles__card-grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--40) var(--wp--custom--grid--gutter);
+	padding-bottom: 2rem;
+
+	/* Rotate cards */
+	li {
+		transition: transform 0.3s linear;
+	}
 
 	li:nth-child(odd) {
-		transform: rotate(-0.5deg);
+		transform: rotate(-1.5deg);
 	}
 	>li:nth-child(even) {
 		transform: rotate(1deg);
+	}
+
+	/* Animation on hover */
+	li:has(a:hover, a:focus-visible), li:hover {
+		transform: rotate(0deg);
+		transition: transform 0.3s linear;
+
+		a {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
 	}
 }
 
 /* Outer page cards */
 .articles__card {
+	height: 100%;
 	max-width: fit-content;
-	margin: 1rem 0;
+	/* margin: 1rem 0 0 0; */
 	padding: 1.25rem 1rem;
 	background-color: var(--wp--preset--color--white);
 	border: 2px solid var(--wp--preset--color--navy);
-	box-shadow: 4px 4px 0px 0px var(--wp--preset--color--navy);
+	box-shadow: var(--wp--custom--shadow--offset-large) var(--wp--preset--color--navy);
 
 	a {
 		text-decoration: none;
 	}
 
-	h2 {
-		margin: 2rem 0 0 0;
+	h3 {
+		margin: 2rem 0 0.25rem 0;
+		line-height: 1.2;
 	}
 
-	img {
+	p {
+		margin: 0;
+	}
+
+	.image {
 		border: 1px solid var(--wp--preset--color--navy);
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+
+	.image__empty {
+	background: var(--wp--preset--color--grey-200);
 	}
 
 	.interview__video {
@@ -134,16 +157,62 @@ ul, ol {
 
 }
 
-/* Flex cards on 1024px screen */
-@media screen and (min-width: 64rem) {
-	.articles__card-grid {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
+/* Position card elements so that it's clickable anywhere on the card */
+.articles__card::before {
+	position: absolute;
+}
+.articles__card a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+.articles__card:has(a:focus-visible) {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 4px;
+}
+.articles__card a:focus-visible {
+	outline: none;
+}
 
-		li {
-			flex: 1 1 calc(25% - 1rem);
-			max-width: calc(25% - 1rem);
+/* Section heading: a handwritten title with an optional "See all" link at the end of the row. */
+.article__section {
+	padding-top: var(--wp--preset--spacing--56);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--8) var(--wp--preset--spacing--24);
+	margin-block-end: var(--wp--preset--spacing--16);
+	/* margin-block-start: var(--wp--preset--spacing--16); */
+}
+.article__section:first-of-type {
+	margin-top: var(--wp--preset--spacing--40);
+	padding: 0;
+}
+
+.archive-intro {
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+
+/* Media Queries */
+@media (min-width: 40em) {
+	h1 {
+		margin: var(--wp--preset--spacing--80) 0 var(--wp--preset--spacing--24) 0;
 	}
+
+	.articles__card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.article__section:first-of-type {
+	margin-top: var(--wp--preset--spacing--24);
+	}
+
+}
+
+@media (min-width: 75em) {
+	.articles__card-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
