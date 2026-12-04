@@ -190,12 +190,20 @@
     justify-items: start;
   }
 
-  .mission__body.mission__body--wide-image {
+  .mission__body .mission__body--wide-image {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
   .mission__body--wide-image .mission__tiles {
     max-width: 32rem;
+  }
+  .mission__body.mission__body--wide-intro {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .mission__body--wide-intro .mission__tiles {
+    align-self: center;
   }
 }
 
@@ -404,7 +412,7 @@
 .exec-card__profile {
   position: relative;
   z-index: 1;
-    padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
+  padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
   background-color: var(--wp--preset--color--cream);
   border: 2px solid var(--wp--preset--color--ink);
   box-shadow: var(--wp--custom--shadow--offset) var(--wp--preset--color--ink);
