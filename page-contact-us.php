@@ -2,7 +2,8 @@
 /**
  * Contact Us page: title and intro, then the "Send us a message!" form (columns 1 to 6 on desktop) and the team
  * contacts (columns 7 to 12), then the FAQ. The intro and the FAQ come from the page's content in the editor (FAQ
- * questions are Details blocks); team contacts are the Execs posts. The form is handled in inc/contact-form.php.
+ * questions are Details blocks); team contacts are the Execs posts with Show on Contact Us turned on. The form is
+ * handled in inc/contact-form.php.
  * Styles: assets/css/pages/page-contact-us.css.
  *
  * @package esaa
@@ -25,11 +26,18 @@ foreach ( parse_blocks( (string) get_post_field( 'post_content', get_queried_obj
 	}
 }
 
-// Team contacts: every exec, in the order set in the Execs admin (Page Attributes > Order).
+// Team contacts: only execs with Show on Contact Us turned on, in the order set in the Execs admin (Page Attributes >
+// Order). Everyone else still appears on the About Us page. New execs start switched off, so nobody is listed by accident.
 $esaa_execs = new WP_Query(
 	array(
 		'post_type'      => 'exec',
 		'posts_per_page' => -1,
+		'meta_query'     => array(
+			array(
+				'key'   => 'show_on_contact',
+				'value' => '1',
+			),
+		),
 		'orderby'        => array(
 			'menu_order' => 'ASC',
 			'title'      => 'ASC',
