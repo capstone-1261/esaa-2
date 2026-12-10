@@ -1,6 +1,6 @@
 <?php
 /**
- * Footer: logo and blurb, quick links menu, contact details and copyright.
+ * Footer: logo and blurb, quick links menu, contact details, copyright and the privacy policy link.
  * Blurb, email and Instagram come from Appearance > Customize > ESAA settings (inc/customizer.php).
  *
  * @package esaa
@@ -79,7 +79,13 @@ $esaa_logo_id   = (int) get_theme_mod( 'custom_logo' );
 			<?php endif; ?>
 		</div>
 
-		<p class="site-footer__copyright">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Edmonton Students Advocacy Association</p>
+		<div class="site-footer__bottom">
+			<p class="site-footer__copyright">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Edmonton Students Advocacy Association</p>
+			<?php
+			// Prints only once a page is chosen under Settings > Privacy and published, so a draft policy never shows a link.
+			the_privacy_policy_link( '<p class="site-footer__privacy">', '</p>' );
+			?>
+		</div>
 	</div>
 </footer>
 

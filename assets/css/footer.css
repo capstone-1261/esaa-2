@@ -1,5 +1,5 @@
 /*
- * Site footer: logo and blurb, Quick links, Contact ESAA, copyright. One navy region groups it all.
+ * Site footer: logo and blurb, Quick links, Contact ESAA, copyright and privacy link. One navy region groups it all.
  * Mobile first: stacked on small screens, two areas side by side from 48em (768px).
  * Specs: CapstoneData/skills/esaa-design-rules/references/tokens.md, section 5.
  */
@@ -73,10 +73,25 @@
 	color: var(--wp--preset--color--gold);
 }
 
-.site-footer__copyright {
+/* Copyright and the privacy policy link share the last row and wrap onto two lines when there isn't room. */
+.site-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--8) var(--wp--preset--spacing--24);
 	grid-column: 1 / -1;
-	margin: 0;
 	font-size: var(--wp--preset--font-size--step-minus-1);
+}
+
+.site-footer__copyright,
+.site-footer__privacy {
+	margin: 0;
+}
+
+/* Underlined all the time: it sits next to plain text, so colour alone wouldn't mark it as a link. */
+.site-footer__privacy a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 /* Fingers need bigger targets than the design's 26px rows, especially at the bottom of the screen. */
@@ -113,8 +128,8 @@
 		gap: var(--wp--preset--spacing--56);
 	}
 
-	.site-footer__copyright {
+	.site-footer__bottom {
+		justify-content: center;
 		margin-block-start: var(--wp--preset--spacing--24);
-		text-align: center;
 	}
 }
