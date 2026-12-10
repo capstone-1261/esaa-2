@@ -8,13 +8,15 @@
 
 get_header(); ?>
 
-<main id="main">
+<main id="main" class="default-page">
 	<div class="container">
 		<?php while ( have_posts() ) : ?>
 			<?php the_post(); ?>
-			<article <?php post_class(); ?>>
+			<article <?php post_class( 'default-page__article' ); ?>>
 				<h1><?php the_title(); ?></h1>
-				<?php the_content(); ?>
+				<div class="default-page__content">
+					<?php the_content(); ?>
+				</div>
 			</article>
 		<?php endwhile; ?>
 	</div>

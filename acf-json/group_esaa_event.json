@@ -7,7 +7,7 @@
             "label": "Date",
             "name": "event_date",
             "type": "date_picker",
-            "instructions": "The event drops off the Events page the day after this date.",
+            "instructions": "Shown on event cards and the event page. The event leaves the Events page the day after.",
             "required": 1,
             "wrapper": { "width": "50", "class": "", "id": "" },
             "display_format": "F j, Y",
@@ -19,7 +19,7 @@
             "label": "Start time",
             "name": "start_time",
             "type": "time_picker",
-            "instructions": "",
+            "instructions": "Shown on event cards and the event page, after the date. For example: 6:00 pm",
             "required": 1,
             "wrapper": { "width": "50", "class": "", "id": "" },
             "display_format": "g:i a",
@@ -30,7 +30,7 @@
             "label": "Location name",
             "name": "location_name",
             "type": "text",
-            "instructions": "For example: Legislature grounds",
+            "instructions": "Shown on event cards and the event page. Keep it short, for example: Legislature grounds",
             "required": 1,
             "wrapper": { "width": "50", "class": "", "id": "" }
         },
@@ -39,7 +39,7 @@
             "label": "Address",
             "name": "address",
             "type": "text",
-            "instructions": "Shown on the event page. For example: 10800 97 Ave NW, Edmonton AB",
+            "instructions": "Event page only, after the location name. Include the city: 10800 97 Ave NW, Edmonton AB",
             "required": 0,
             "wrapper": { "width": "50", "class": "", "id": "" }
         }
@@ -58,5 +58,5 @@
     "active": true,
     "description": "Date, time and place of an event. The description goes in the editor above.",
     "show_in_rest": 0,
-    "modified": 1792108800
+    "modified": 1796930881
 }

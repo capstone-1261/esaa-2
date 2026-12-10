@@ -1,6 +1,7 @@
 <?php
 /**
  * Team contact card for the Contact Us page: round photo, name and email link of one exec (Execs in the admin).
+ * Only execs with Show on Contact Us turned on get one; page-contact-us.php does the filtering.
  * The photo is decorative (the name sits right next to it), so it has empty alt text.
  * Load inside a loop of execs with get_template_part( 'template-parts/card', 'contact' ).
  *

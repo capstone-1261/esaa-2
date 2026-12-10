@@ -1,5 +1,5 @@
 /*
- * Shared components used on more than one page: buttons and the dotted paper background.
+ * Shared components used on more than one page: buttons, the dotted paper background, listing page headers, cards.
  * Page-only layout goes in assets/css/pages/<template>.css. Tokens come from theme.json.
  * Rules: CapstoneData/skills/esaa-design-rules/SKILL.md
  */
@@ -82,6 +82,39 @@
 .has-dots {
 	background-image: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent) 1.5px, transparent 2px);
 	background-size: 18px 18px;
+}
+
+/*
+ * Listing pages (Events, Articles, Zines, Interviews, Past Events): the same space around the title and intro on
+ * every one. .listing-page goes on the element that holds the header and the cards: the space above the title and
+ * below the last row (or the pagination). .listing-header wraps the h1 and the optional intro line.
+ */
+.listing-page {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--custom--section-space);
+}
+
+.listing-header {
+	margin-block-end: var(--wp--preset--spacing--56);
+}
+
+.listing-header__title {
+	margin: 0;
+	letter-spacing: -0.012em;
+}
+
+/* The intro line: .archive-intro comes from Appearance > Customize (esaa_the_archive_intro()). */
+.listing-header .archive-intro,
+.listing-header__intro {
+	max-width: var(--wp--custom--measure);
+	margin: var(--wp--preset--spacing--16) 0 0;
+	font-size: var(--wp--preset--font-size--step-1);
+	line-height: 1.5;
+}
+
+@media (min-width: 60em) {
+	.listing-page {
+		padding-block-start: var(--wp--preset--spacing--56);
+	}
 }
 
 /* Section heading: a handwritten title with an optional "View all" link at the end of the row. */

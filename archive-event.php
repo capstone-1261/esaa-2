@@ -8,10 +8,10 @@
 
 get_header(); ?>
 
-<main id="main" class="events-page has-dots">
+<main id="main" class="events-page listing-page has-dots">
 	<div class="container">
-		<header class="events-page__header">
-			<h1 class="events-page__title"><?php post_type_archive_title(); ?></h1>
+		<header class="listing-header">
+			<h1 class="listing-header__title events-page__title"><?php post_type_archive_title(); ?></h1>
 			<?php esaa_the_archive_intro( 'event' ); ?>
 		</header>
 

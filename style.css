@@ -2,8 +2,8 @@
 Theme Name: ESAAxVKM
 Theme URI: https://github.com/capstone-1261/esaa-2
 Author: Team VKM (VictorKhueMartin)
-Description: Custom WordPress theme for the Edmonton Students Advocacy Association. NAIT Web Capstone, Fall 2026.
-Version: 1.0.3
+Description: Custom theme for the Edmonton Students Advocacy Association (ESAA), a student-led advocacy group. It shows upcoming events (each one drops off the day after it happens), zines with PDF downloads, video interviews, past event write-ups, exec profiles, site search and a Contact Us form that emails the team. Edit content in wp-admin; footer text, contact emails, Instagram and banner slogans are in Appearance > Customize > ESAA settings. Needs the free Advanced Custom Fields plugin. Mobile first and keyboard friendly. Built by Team VKM for the NAIT Web Capstone, Fall 2026.
+Version: 1.1.0
 Requires at least: 6.5
 Requires PHP: 8.1
 Text Domain: esaa

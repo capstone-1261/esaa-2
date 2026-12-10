@@ -7,7 +7,7 @@
             "label": "Grade",
             "name": "grade",
             "type": "text",
-            "instructions": "For example: Grade 11",
+            "instructions": "Shown under their name on the About Us page. For example: Grade 11",
             "required": 0,
             "wrapper": { "width": "50", "class": "", "id": "" }
         },
@@ -16,7 +16,7 @@
             "label": "School",
             "name": "school",
             "type": "text",
-            "instructions": "",
+            "instructions": "Shown after the grade on the About Us page. Write the full school name.",
             "required": 0,
             "wrapper": { "width": "50", "class": "", "id": "" }
         },
@@ -25,8 +25,22 @@
             "label": "Email",
             "name": "email",
             "type": "email",
-            "instructions": "Shown under Team Contacts on the Contact Us page. Leave empty to hide this exec there.",
+            "instructions": "Listed with their name under Team Contacts on the Contact Us page. Never shown on About Us.",
             "required": 0,
+            "wrapper": { "width": "50", "class": "", "id": "" }
+        },
+        {
+            "key": "field_esaa_exec_show_on_contact",
+            "label": "Show on Contact Us",
+            "name": "show_on_contact",
+            "type": "true_false",
+            "instructions": "Turn on only if they agree to have their name, photo and email on Contact Us. Off: About Us only.",
+            "required": 0,
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "Shown",
+            "ui_off_text": "Hidden",
             "wrapper": { "width": "50", "class": "", "id": "" }
         },
         {
@@ -36,7 +50,7 @@
             "type": "text",
             "instructions": "Short line shown in bold under the bio on the About Us page.",
             "required": 0,
-            "wrapper": { "width": "50", "class": "", "id": "" }
+            "wrapper": { "width": "100", "class": "", "id": "" }
         }
     ],
     "location": [
@@ -51,7 +65,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Details shown on About Us and Contact Us. The bio goes in the editor above, the photo in Exec photo.",
+    "description": "Details shown on About Us, and on Contact Us when Show on Contact Us is on. The bio goes in the editor above, the photo in Exec photo.",
     "show_in_rest": 0,
-    "modified": 1792108800
+    "modified": 1796931413
 }
