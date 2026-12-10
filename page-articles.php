@@ -43,9 +43,9 @@ get_header(); ?>
 				<!-- Zines Section -->
 				<?php if ($esaa_zines->have_posts()) : ?>
 					<div class="article__section">
-						<h2 id="articles-title" class="section-heading__title"><?php esc_html_e('Zines', 'esaa'); ?></h2>
+						<h2 id="zines-title" class="section-heading__title"><?php esc_html_e('Zines', 'esaa'); ?></h2>
 						<a class="section-heading__link" href="<?php echo esc_url(esaa_page_url('articles/zines')); ?>">
-							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('articles', 'esaa'); ?></span>
+							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('zines', 'esaa'); ?></span>
 						</a>
 					</div>
 
@@ -60,9 +60,9 @@ get_header(); ?>
 				<!-- Interviews Section -->
 				<?php if ($esaa_interviews->have_posts()) : ?>
 					<div class="article__section">
-						<h2 id="articles-title" class="section-heading__title"><?php esc_html_e('Interviews', 'esaa'); ?></h2>
+						<h2 id="interviews-title" class="section-heading__title"><?php esc_html_e('Interviews', 'esaa'); ?></h2>
 						<a class="section-heading__link" href="<?php echo esc_url(esaa_page_url('articles/interviews')); ?>">
-							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('articles', 'esaa'); ?></span>
+							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('interviews', 'esaa'); ?></span>
 						</a>
 					</div>
 
@@ -77,9 +77,9 @@ get_header(); ?>
 				<!-- Past Events Section -->
 				<?php if ($esaa_past_events->have_posts()) : ?>
 					<div class="article__section">
-						<h2 id="articles-title" class="section-heading__title"><?php esc_html_e('Past Events', 'esaa'); ?></h2>
+						<h2 id="past-events-title" class="section-heading__title"><?php esc_html_e('Past Events', 'esaa'); ?></h2>
 						<a class="section-heading__link" href="<?php echo esc_url(esaa_page_url('articles/past-events')); ?>">
-							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('articles', 'esaa'); ?></span>
+							<?php esc_html_e('See all', 'esaa'); ?><span class="screen-reader-text"> <?php esc_html_e('past events', 'esaa'); ?></span>
 						</a>
 					</div>
 
