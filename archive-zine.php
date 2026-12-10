@@ -10,9 +10,11 @@
 get_header(); ?>
 
 <main id="main" class="has-dots">
-    <div class="container articles-archive">
-        <h1><?php post_type_archive_title(); ?></h1>
-        <?php esaa_the_archive_intro(); ?>
+    <div class="container listing-page articles-archive">
+        <header class="listing-header">
+            <h1 class="listing-header__title"><?php post_type_archive_title(); ?></h1>
+            <?php esaa_the_archive_intro(); ?>
+        </header>
 
         <?php if (have_posts()) : ?>
             <ul class="articles__card-grid">

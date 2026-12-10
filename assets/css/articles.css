@@ -85,10 +85,19 @@ h1 {
 	}
 }
 
-/* Zines, Interviews and Past Events listings: space under the cards and pagination before the Join us band, the same
- * as the Events page. (The top space comes from the h1 margin above.) */
-.articles-archive {
-	padding-block-end: var(--wp--custom--section-space);
+/* The space around the title, intro and cards on the Articles page and its Zines, Interviews and Past Events listings
+ * matches the Events page: .listing-page and .listing-header in components.css. The card grid below keeps its own
+ * bottom padding as the gap between sections on the Articles page, so the last grid drops it (and the list's
+ * default margin) to leave exactly the shared space before the pagination, the Join us band or the footer. */
+.articles-archive .articles__card-grid,
+.articles-hub .articles__card-grid:last-child {
+	margin-block: 0;
+	padding-block-end: 0;
+}
+
+/* The header above already leaves the shared space before the first section. */
+.articles-hub .article__section:first-of-type {
+	margin-block-start: 0;
 }
 
 /* Grid for all cards in Articles pages */
