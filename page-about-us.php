@@ -47,7 +47,7 @@ get_header(); ?>
 	</section>
 	<section class="mission what_we_stand_for has-dots" aria-labelledby="mission-title">
 		<div class="container about__mission__inner">
-			<h2 id="mission-title" class="about__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What We Stand For', 'esaa'))); ?></h2>
+			<h2 id="mission-title" class="about__title"><?php echo esc_html(esaa_field_or('mission_heading', __('What We Stand For', 'esaa'))); ?></h2>
 
 			<div class="mission__body mission__body--wide-image">
 				<?php if ($esaa_mission_image) : ?>
@@ -95,9 +95,9 @@ get_header(); ?>
 		</div>
 	</section>
 
-	<section class="mission has-dots" aria-labelledby="mission-title">
+	<section class="mission has-dots" aria-labelledby="what-we-do-title">
 		<div class="container">
-			<h2 id="about-title" class="about__title what_we_do__title"><?php echo esc_html(esaa_field_or('mission__heading', __('What we do', 'esaa'))); ?></h2>
+			<h2 id="what-we-do-title" class="about__title what_we_do__title"><?php echo esc_html(esaa_field_or('what_we_do_heading', __('What we do', 'esaa'))); ?></h2>
 
 			<div class="mission__body mission__body--wide-intro">
 				<div class="tile main__tile">
@@ -183,7 +183,7 @@ get_header(); ?>
 			?>
 			<?php if ($esaa_execs->have_posts()) : ?>
 				<section class="execs" aria-labelledby="execs-title">
-					<h2 id="execs-title" class="about__title"><?php esc_html_e('Meet Our Execs', 'esaa'); ?></h2>
+					<h2 id="execs-title" class="about__title"><?php echo esc_html(esaa_field_or('execs_heading', __('Meet Our Execs', 'esaa'))); ?></h2>
 					<ul class="exec-list">
 						<?php while ($esaa_execs->have_posts()) : ?>
 							<?php $esaa_execs->the_post(); ?>
@@ -196,7 +196,7 @@ get_header(); ?>
 		</div>
 	</section>
 
-	<?php get_template_part( 'template-parts/cta' ); ?>
+	<?php get_template_part('template-parts/cta'); ?>
 </main>
 
 <?php get_footer(); ?>
