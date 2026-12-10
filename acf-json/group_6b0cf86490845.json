@@ -1,80 +1,187 @@
 {
-    "key": "group_6b0cf86490845",
-    "title": "About ESAA",
-    "fields": [
-        {
-            "key": "field_6b0cf86551175",
-            "label": "Mission image",
-            "name": "mission_image",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "",
-            "allow_in_bindings": 0,
-            "preview_size": "medium"
-        },
-        {
-            "key": "field_6b0d258fa0c4a",
-            "label": "About image",
-            "name": "about_image",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "",
-            "allow_in_bindings": 0,
-            "preview_size": "medium"
-        }
-    ],
-    "location": [
-        [
-            {
-                "param": "page_template",
-                "operator": "==",
-                "value": "page-about-us.php"
-            }
-        ]
-    ],
-    "menu_order": 0,
-    "position": "normal",
-    "style": "default",
-    "label_placement": "top",
-    "instruction_placement": "label",
-    "hide_on_screen": "",
-    "active": true,
-    "description": "",
-    "show_in_rest": 0,
-    "display_title": "",
-    "enable_acf_abilities": 1,
-    "ai_description": "",
-    "modified": 1796023714
+  "key": "group_6b0cf86490845",
+  "title": "About ESAA",
+  "fields": [
+    {
+      "key": "field_esaa_about_tab_top",
+      "label": "Top of page",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_6b0d258fa0c4a",
+      "label": "About image",
+      "name": "about_image",
+      "type": "image",
+      "instructions": "The big photo under the page title. A landscape photo, at least 1600px wide (JPG or WebP). Describe it in the Alt Text box in the media library. The page title and any text typed in the main editor show above and below it.",
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "mime_types": "jpg, jpeg, png, webp"
+    },
+    {
+      "key": "field_esaa_about_tab_stand",
+      "label": "What We Stand For",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_esaa_about_stand_heading",
+      "label": "Heading",
+      "name": "mission_heading",
+      "type": "text",
+      "instructions": "Leave empty to show \"What We Stand For\".",
+      "placeholder": "What We Stand For",
+      "maxlength": 60
+    },
+    {
+      "key": "field_6b0cf86551175",
+      "label": "Mission image",
+      "name": "mission_image",
+      "type": "image",
+      "instructions": "A photo of members or an event, at least 1200px wide. Describe it in the Alt Text box in the media library.",
+      "return_format": "id",
+      "library": "all",
+      "preview_size": "medium",
+      "mime_types": "jpg, jpeg, png, webp"
+    },
+    {
+      "key": "field_esaa_about_our_mission",
+      "label": "Our Mission",
+      "name": "our_mission",
+      "type": "textarea",
+      "instructions": "One or two sentences. Leave empty to show the default text.",
+      "rows": 3,
+      "new_lines": "",
+      "maxlength": 300
+    },
+    {
+      "key": "field_esaa_about_our_vision",
+      "label": "Our Vision",
+      "name": "our_vision",
+      "type": "textarea",
+      "instructions": "One or two sentences. Leave empty to show the default text.",
+      "rows": 3,
+      "new_lines": "",
+      "maxlength": 300
+    },
+    {
+      "key": "field_esaa_about_mission_link",
+      "label": "Button",
+      "name": "mission_link",
+      "type": "link",
+      "instructions": "Leave empty for \"Contact ESAA\", linking to the Contact Us page.",
+      "return_format": "array"
+    },
+    {
+      "key": "field_esaa_about_tab_do",
+      "label": "What We Do",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_esaa_about_do_heading",
+      "label": "Heading",
+      "name": "what_we_do_heading",
+      "type": "text",
+      "instructions": "Leave empty to show \"What we do\".",
+      "placeholder": "What we do",
+      "maxlength": 60
+    },
+    {
+      "key": "field_esaa_about_what_we_do",
+      "label": "Intro card",
+      "name": "what_we_do",
+      "type": "textarea",
+      "instructions": "The white card on the left. Leave a blank line between paragraphs. The first paragraph shows in bold.",
+      "rows": 9,
+      "new_lines": "",
+      "maxlength": 1500
+    },
+    {
+      "key": "field_esaa_about_demonstration",
+      "label": "Demonstrations",
+      "name": "demonstration",
+      "type": "textarea",
+      "instructions": "Text that opens when the Demonstrations tile is clicked.",
+      "rows": 4,
+      "new_lines": "",
+      "maxlength": 500
+    },
+    {
+      "key": "field_esaa_about_advocacy",
+      "label": "Advocacy",
+      "name": "advocacy",
+      "type": "textarea",
+      "instructions": "Text that opens when the Advocacy tile is clicked.",
+      "rows": 4,
+      "new_lines": "",
+      "maxlength": 500
+    },
+    {
+      "key": "field_esaa_about_community_events",
+      "label": "Community Events",
+      "name": "community_events",
+      "type": "textarea",
+      "instructions": "Text that opens when the Community Events tile is clicked.",
+      "rows": 4,
+      "new_lines": "",
+      "maxlength": 500
+    },
+    {
+      "key": "field_esaa_about_student_art",
+      "label": "Student Art Showcases",
+      "name": "student_art_showcases",
+      "type": "textarea",
+      "instructions": "Text that opens when the Student Art Showcases tile is clicked.",
+      "rows": 4,
+      "new_lines": "",
+      "maxlength": 500
+    },
+    {
+      "key": "field_esaa_about_tab_execs",
+      "label": "Meet Our Execs",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_esaa_about_execs_heading",
+      "label": "Heading",
+      "name": "execs_heading",
+      "type": "text",
+      "instructions": "Leave empty to show \"Meet Our Execs\". The exec cards themselves are added under Execs in the left menu.",
+      "placeholder": "Meet Our Execs",
+      "maxlength": 60
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-about-us.php"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "seamless",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "Content of the About Us page, section by section. Empty fields show the default text.",
+  "show_in_rest": 0,
+  "display_title": "",
+  "enable_acf_abilities": 1,
+  "ai_description": "",
+  "modified": 1797200000
 }
