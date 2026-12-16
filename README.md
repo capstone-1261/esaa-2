@@ -222,8 +222,18 @@ good next steps for a fork:
 - **Icons:** from [SVG Repo](https://www.svgrepo.com/), under each collection's own license (CC BY 4.0, MIT, Apache 2.0,
   MPL 2.0, SIL OFL 1.1 or public domain). Sources, authors and licenses for every icon: `assets/icons/LICENSES.md`.
 
-Under the project agreement between NAIT and ESAA, the copyright in this theme belongs to the **Edmonton Students'
-Advocacy Association**. The ESAA name, logo and site content are ESAA's; replace them in your fork.
+### License
 
-[License: to be confirmed with ESAA before the repository is made public. GPL-2.0-or-later is the usual choice for
-WordPress themes.]
+Copyright (C) 2026 Edmonton Students' Advocacy Association. Under the project agreement between NAIT and ESAA, the
+copyright in this theme belongs to ESAA.
+
+The theme's code (PHP, CSS, JavaScript and `theme.json`) is licensed under the
+[GNU General Public License v2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), the same license as
+WordPress. The full text is in [`LICENSE`](LICENSE). You may use, change and share it under those terms; if you share a
+changed version, it must stay under the GPL too.
+
+Not covered by the GPL:
+
+- **ESAA's name, logo and site content** belong to ESAA. Replace them in your fork.
+- **The Team VKM logo** in `.github/` belongs to Team VKM.
+- **Fonts and icons** keep their own licenses, listed above and in `assets/icons/LICENSES.md`.
