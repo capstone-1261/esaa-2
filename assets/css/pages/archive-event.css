@@ -6,6 +6,7 @@
  */
 
 .events-page {
+	padding-block: var(--wp--custom--section-space);
 	background-color: var(--wp--preset--color--gold);
 }
 

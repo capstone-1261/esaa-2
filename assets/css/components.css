@@ -149,7 +149,7 @@
  * Navy on this blue is 4.6:1, so the link passes AA; the "or" is ink.
  */
 .cta {
-	padding-block: var(--wp--custom--section-space);
+	padding-block: calc(var(--wp--custom--section-space) * 1.2);
 	background: var(--wp--preset--color--blue-light);
 	text-align: center;
 }
@@ -162,9 +162,9 @@
 }
 
 .cta__title {
-	margin: 0;
+	margin: 0 0 1rem;
 	color: var(--wp--preset--color--navy);
-	font-size: var(--wp--preset--font-size--step-3);
+	font-size: var(--wp--preset--font-size--step-5);
 }
 
 .cta__actions {

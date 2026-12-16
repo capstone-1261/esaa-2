@@ -4,8 +4,13 @@
  */
 
 /* Hero: heading, intro, two buttons and a photo in a tilted white frame. Stacked on phones, side by side from 48em. */
+
+:root {
+	--home-section-space: calc(var(--wp--custom--section-space) * 1.7);
+}
+
 .hero {
-	padding-block: var(--wp--custom--section-space) calc(var(--wp--custom--section-space) + var(--wp--preset--spacing--16));
+	padding-block: var(--home-section-space) calc(var(--home-section-space) + var(--wp--preset--spacing--24));
 	background-color: var(--wp--preset--color--cream);
 }
 
@@ -264,7 +269,7 @@
  * The extra space on top leaves room for the slogan banner, which overlaps this section.
  */
 .change {
-	padding-block: calc(var(--wp--custom--section-space) + var(--wp--preset--spacing--24)) var(--wp--custom--section-space);
+	padding-block: calc(var(--home-section-space) + var(--wp--preset--spacing--24)) var(--home-section-space);
 	background-color: var(--wp--preset--color--white);
 }
 
@@ -342,7 +347,7 @@
 /* Upcoming Events (gold) and Latest Articles (cream): handwritten heading with a link, then a row of cards. */
 .events,
 .articles {
-	padding-block: var(--wp--custom--section-space);
+	padding-block: var(--home-section-space);
 }
 
 .events {
